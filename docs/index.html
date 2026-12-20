@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>口语期末 · 3 小时背诵冲刺</title>
+<style>
+:root{
+  --bg:#fafaf9; --card:#ffffff; --line:#e7e5e4; --soft:#f5f5f4;
+  --text:#1c1917; --muted:#79716b; --faint:#a8a29e;
+  --accent:#f59e0b; --accent-soft:#fef3c7; --accent-line:#fcd34d;
+  --ok:#16a34a; --warn:#dc2626;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
+  font-size:15px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1{font-size:32px;line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:23px;margin:0;font-weight:600;letter-spacing:-.005em}
+h3{font-size:16px;margin:0;font-weight:600}
+p{margin:0 0 10px}
+a{color:inherit}
+.mono{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.faint{color:var(--faint)}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;background:rgba(250,250,249,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{font-weight:600;font-size:15px;white-space:nowrap}
+.nav{display:flex;gap:16px;overflow:auto;flex:1}
+.nav a{font-size:13.5px;color:var(--muted);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--text)}
+.nav a.on{color:var(--text);border-bottom-color:var(--accent)}
+.chip-timer{
+  font-size:13px;background:var(--text);color:#fff;border-radius:999px;
+  padding:5px 12px;white-space:nowrap;letter-spacing:.02em;
+}
+.chip-timer.paused{background:var(--faint)}
+
+/* ---------- sections ---------- */
+section{padding:46px 0 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.sec-head p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:62ch}
+
+/* ---------- hero ---------- */
+.hero{padding-top:38px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:26px;align-items:start}
+.hero p.lead{font-size:16px;color:#44403c;max-width:46ch}
+.kpis{display:flex;gap:10px;margin:20px 0 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px 16px;flex:1}
+.kpi b{display:block;font-size:26px;font-weight:700;line-height:1.15}
+.kpi span{font-size:12.5px;color:var(--muted)}
+.timer-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.timer-big{font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.timer-sub{font-size:13px;color:var(--muted);margin:6px 0 16px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  font-family:inherit;font-size:13.5px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);padding:8px 13px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;transition:all .18s ease;
+}
+button:hover{border-color:var(--faint);transform:translateY(-1px);box-shadow:0 4px 12px -4px rgba(0,0,0,.08)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1c1917;font-weight:600}
+button.ghost{background:transparent}
+button.icon{padding:7px 9px}
+button svg{width:16px;height:16px;flex:none}
+.progress{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:16px}
+.progress i{display:block;height:100%;background:var(--accent);width:0;transition:width .4s ease}
+
+/* ---------- timeline ---------- */
+.timeline{list-style:none;padding:0;margin:0;position:relative}
+.timeline::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--accent);opacity:.3}
+.timeline li{position:relative;padding:0 0 22px 38px}
+.timeline li::before{
+  content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+}
+.timeline li.done::before{background:var(--accent)}
+.round-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.round-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.round-no{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.round-title{font-size:16.5px;font-weight:600}
+.round-time{margin-left:auto;font-size:12.5px;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted)}
+.pill.live{border-color:var(--accent-line);background:var(--accent-soft);color:#92400e}
+.rbody{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin-top:10px}
+.rbody ul{margin:0;padding-left:18px;font-size:14px}
+.rbody li{margin-bottom:3px}
+.gate{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.gate b{color:var(--accent);font-weight:600}
+.gate p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.rrow{display:flex;gap:8px;align-items:center;margin-top:11px;flex-wrap:wrap}
+
+/* ---------- skeleton table ---------- */
+.split-bar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.split-bar i{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600}
+.split-bar .fixed{background:var(--accent-soft);color:#92400e;flex:11}
+.split-bar .var{background:var(--soft);color:var(--muted);flex:9}
+table.skel{width:100%;border-collapse:collapse;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+table.skel th{background:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:left;padding:9px 12px;font-weight:600}
+table.skel td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top;font-size:14.5px}
+table.skel tr.fixed td{background:#fffdf6}
+.tag{display:inline-block;font-size:11.5px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+.tag.f{background:var(--accent-soft);border-color:var(--accent-line);color:#92400e}
+.spk{display:inline-flex;width:22px;height:22px;border-radius:6px;background:var(--text);color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-right:7px;vertical-align:2px}
+.slot-zh{color:var(--muted);font-size:12.5px;display:block;margin-top:3px}
+
+/* ---------- topic cards ---------- */
+.topics{display:block}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:26px;display:flex;flex-direction:column;gap:12px}
+.viewbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 16px 0}
+.vb{font-size:13px;padding:7px 13px}
+.vb.on{background:var(--accent);border-color:var(--accent);color:#1c1917;font-weight:600}
+.vb-label{font-size:12.5px;color:var(--muted)}
+.vb-legend{margin-left:auto;font-size:12px;color:var(--muted);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vb-legend u{width:10px;height:10px;border-radius:3px;display:inline-block;text-decoration:none;margin-right:5px;vertical-align:-1px}
+.lg-s{background:#f59e0b}.lg-h{background:#fde68a}.lg-o{background:#f5f5f4;border:1px solid var(--line)}
+.quick{display:grid;grid-template-columns:1.15fr 1fr 1.15fr;gap:14px;align-items:start}
+.quick .lab{font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:.06em;margin-bottom:4px}
+.script{margin-top:4px}
+.script .lab{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.05em;margin-bottom:6px}
+.ln.shared{background:#fff1dc;box-shadow:inset 4px 0 0 #f59e0b;border-radius:6px;padding:6px 9px;margin:2px 0}
+.ln.samehead{background:#fdf6e3;box-shadow:inset 4px 0 0 #fcd34d;border-radius:6px;padding:6px 9px;margin:2px 0}
+.ln.own{padding:6px 9px;margin:2px 0}
+.ln.key3{outline:1px dashed #f59e0b;outline-offset:-2px}
+.tg-shared{display:inline-block;background:#f59e0b;color:#1c1917;font-size:10px;border-radius:999px;padding:0 6px;font-weight:700}
+.tg-samehead{display:inline-block;background:#fde68a;color:#78350f;font-size:10px;border-radius:999px;padding:0 6px;font-weight:600}
+.tg-own{display:inline-block;background:#f5f5f4;color:#78716c;font-size:10px;border-radius:999px;padding:0 6px}
+body[data-view="shared"] .ln.own,body[data-view="shared"] .ln.samehead{display:none}
+body[data-view="own"] .ln.shared{display:none}
+.topic .unit{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+.topic h3{font-size:17px}
+.q-en{font-size:13.5px;color:#57534e;background:var(--soft);border-radius:9px;padding:9px 11px}
+.line-card{border:1px dashed var(--line);border-radius:10px;padding:10px 12px}
+.line-card .lab{font-size:11.5px;color:var(--accent);font-weight:600;letter-spacing:.06em;margin-bottom:3px}
+.line-card .en{font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12.5px;background:var(--soft);border-radius:999px;padding:4px 10px;color:#44403c}
+.chip b{font-weight:600}
+.checks{display:grid;gap:5px;margin-top:2px}
+.checks label{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.checks input{accent-color:var(--accent);margin-top:3px}
+.checks input:checked + span{color:var(--text)}
+.mastery{font-size:12px;color:var(--muted)}
+.full{display:none;border-top:1px solid var(--line);padding-top:10px}
+.full.open{display:block}
+.script .ln{display:grid;grid-template-columns:22px 1fr;gap:8px;padding:5px 0;font-size:14px;border-bottom:1px dashed var(--soft)}
+.backup{border:1px dashed var(--accent-line);background:#fffdf6;border-radius:10px;padding:10px 12px}
+.b-head{font-size:12px;font-weight:700;color:#92400e;letter-spacing:.04em;margin-bottom:6px}
+.b-head span{font-weight:400;color:var(--muted);letter-spacing:0}
+.b-item{padding:7px 0;border-top:1px dashed var(--line)}
+.b-item:first-of-type{border-top:0}
+.b-when{font-size:11.5px;color:#92400e;font-weight:600;margin-bottom:3px}
+.b-no{display:inline-block;background:var(--accent-soft);border-radius:999px;padding:1px 7px;margin-right:7px}
+/* ---------- timing module ---------- */
+.timing{background:var(--soft);border-radius:10px;padding:11px 12px}
+.timing .t-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:9px}
+.timing .t-head b{color:var(--text);font-size:13.5px;font-weight:600}
+.tbar{display:flex;height:20px;border-radius:6px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.tbar i{display:block;height:100%}
+.tlabels{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.tlabels span{display:flex;align-items:center;gap:5px}
+.tlabels u{width:9px;height:9px;border-radius:3px;display:inline-block;text-decoration:none;flex:none}
+.warnbox{margin-top:9px;font-size:12.5px;color:#92400e;background:#fef3c7;border-radius:8px;padding:7px 10px;line-height:1.45}
+.script .ln{grid-template-columns:22px 1fr 132px;gap:10px}
+.cum{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;font-size:10.5px;color:var(--faint);white-space:nowrap;text-align:right;padding-top:2px;line-height:1.5}
+.cum .tg-shared,.cum .tg-samehead,.cum .tg-own{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC',system-ui,sans-serif}
+.ln.key3{background:#fffdf6;box-shadow:inset 3px 0 0 var(--accent)}
+.ln.key3 .cum{color:#92400e}
+
+.script .ln:last-child{border-bottom:0}
+.script .ln .t{font-size:11.5px;color:var(--faint);margin-top:3px}
+.w{font-weight:600;color:#92400e}
+.ipa{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:#0f766e;white-space:nowrap}
+
+/* IPA-SENT: 整句音标 + 朗读 */
+.ipa-sent{font-family:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;font-size:11px;color:#0f766e;opacity:.92;line-height:1.5;margin-top:2px;word-spacing:.15em;letter-spacing:.01em}
+.ln-ipa{display:flex;align-items:flex-start;gap:8px;margin-top:3px}
+.ln-ipa .ipa-sent{flex:1;min-width:0}
+.icon.mini{width:20px;height:20px;padding:2px;flex:0 0 auto;margin-top:1px}
+.icon.mini svg{width:14px;height:14px}
+.spoken{color:var(--accent)}
+body[data-ipa="off"] .ln-ipa{display:none}
+.tip-ipa{font-size:11.5px;color:var(--muted)}
+
+/* ---------- quiz ---------- */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.quiz-q{font-size:19px;font-weight:600;margin:6px 0 4px}
+.quiz-h{font-size:13.5px;color:var(--muted);margin-bottom:14px}
+.reveal{background:var(--soft);border-radius:10px;padding:14px;display:none}
+.reveal.show{display:block}
+.ring{width:62px;height:62px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+
+/* ---------- words ---------- */
+.word-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+input[type=search],input[type=text]{
+  font-family:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);
+  border-radius:10px;background:var(--card);color:var(--text);min-width:220px;flex:1;
+}
+input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent-line)}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.wrow{display:flex;align-items:flex-start;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.wrow .wd{font-weight:600;font-size:14.5px;line-height:1.3}
+.wrow .wmeta{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:2px}
+.wrow .zh{font-size:12.5px;color:var(--muted);line-height:1.35}
+.wrow .cnt{font-size:11.5px;color:var(--faint);white-space:nowrap;margin-left:auto;align-self:center}
+.wrow.stuck{border-color:#fca5a5;background:#fff5f5}
+
+/* ---------- cheat sheet ---------- */
+.cheat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.cheat .cs-head{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+.cheat .cs-item{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:4px 0;font-size:13px;border-bottom:1px dashed var(--soft)}
+.cheat .cs-item:last-child{border-bottom:0}
+.cheat .cs-k{color:var(--muted)}
+.cheat .cs-v b{color:#92400e}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+
+footer{margin-top:60px;padding:22px 0 44px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .hero-grid,.rbody,.topics,.cols2{grid-template-columns:1fr}
+  h1{font-size:26px}
+  .timer-big{font-size:38px}
+  .cheat .cs-item{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.hero,.no-print,footer{display:none!important}
+  section{padding:0 0 12px}
+  #cheat{display:block!important}
+  .cheat{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar no-print">
+  <div class="wrap">
+    <div class="brand">口语期末 · 背诵冲刺</div>
+    <nav class="nav" id="nav">
+      <a href="#plan">3 小时计划</a>
+      <a href="#skeleton">20 句骨架</a>
+      <a href="#topics">六个话题</a>
+      <a href="#quiz">抽题自测</a>
+      <a href="#words">发音表</a>
+      <a href="#cheat">速查卡</a>
+    </nav>
+    <div class="chip-timer mono" id="chipTimer">03:00:00</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Mass Media English · 口语期末</div>
+        <h1>3 小时，把六个话题背成一副骨架</h1>
+        <p class="lead">六个话题共用 20 个位置，其中 11 句一字不差。你要背的不是六篇稿子，是 <b>11 句死句 + 9 个填空位</b>；每题再加 <b>2 句备用句</b>，时间紧就跳过。下面按 180 分钟排好：先读音、再死记、再填空、最后掐表实战。</p>
+        <div class="kpis">
+          <div class="kpi"><b class="mono">20</b><span>句骨架位置</span></div>
+          <div class="kpi"><b class="mono">11</b><span>句一字不差</span></div>
+          <div class="kpi"><b class="mono">180</b><span>分钟总时长</span></div>
+          <div class="kpi"><b class="mono">6</b><span>个话题任抽</span></div>
+        </div>
+      </div>
+      <div class="timer-card">
+        <div class="eyebrow">冲刺计时</div>
+        <div class="timer-big mono" id="masterTime">03:00:00</div>
+        <div class="timer-sub" id="masterPhase">未开始 · 点「开始冲刺」进入第 1 轮</div>
+        <div class="btn-row">
+          <button class="primary" id="btnMaster"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>开始冲刺</span></button>
+          <button id="btnReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>重置</button>
+          <button id="btnPrint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>打印速查卡</button>
+        </div>
+        <div class="progress"><i id="masterBar"></i></div>
+        <div class="timer-sub" style="margin:8px 0 0">建议：整块时间 + 手机静音 + 一支笔（标红不会的句子）</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="plan">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Step by step</div>
+        <h2>180 分钟怎么用</h2>
+        <p>七轮，每轮都有明确的「做到什么算过」。点每轮的「开始本轮」，上面的大计时器会跳到这一轮的起点；做完一轮自动进入下一轮。</p>
+      </div>
+    </div>
+    <ol class="timeline" id="rounds"></ol>
+  </section>
+
+  <section id="skeleton">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">The backbone</div>
+        <h2>必背的 20 句骨架</h2>
+        <p>每篇都是这 20 个位置。橙色 = 六篇一字不差，死记；灰色 = 每篇换内容，只背句头和填空位置。</p>
+      </div>
+    </div>
+    <div class="split-bar"><i class="fixed">11 句死记 · 一字不差</i><i class="var">9 句换内容</i></div>
+    <table class="skel">
+      <thead><tr><th style="width:44px">#</th><th style="width:92px">类型</th><th>句子</th></tr></thead>
+      <tbody id="skelBody"></tbody>
+    </table>
+  </section>
+
+  <section id="topics">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Six topics</div>
+        <h2>六个话题：整篇通读，重复的句子标橙色</h2>
+        <p>六篇各自完整。橙色 = 六篇一字不差（死记 11 句），浅橙 = 句头相同（4 句），白色 = 本篇独有内容（5 句）。背的时候先啃橙色，再填白色。</p>
+      </div>
+    </div>
+    <div class="viewbar no-print">
+      <span class="vb-label">显示</span>
+      <button class="vb on" data-view="all">全部 20 句</button>
+      <button class="vb" data-view="shared">只看 11 句共用</button>
+      <button class="vb" data-view="own">只看 9 句本篇</button>
+      <button class="vb" id="btnIpa" title="显示/隐藏整句音标">整句音标</button>
+      <span class="vb-legend"><span><u class="lg-s"></u>全篇一字不差</span><span><u class="lg-h"></u>句头相同</span><span><u class="lg-o"></u>本篇独有</span></span>
+    </div>
+    <div class="topics" id="topicGrid"></div>
+  </section>
+
+  <section id="quiz">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Self test</div>
+        <h2>抽题自测：3 分钟一题</h2>
+        <p>随机抽题 → 计时 → 开口讲 → 揭示起头句与收尾句 → 标记「会了 / 还需练」。</p>
+      </div>
+    </div>
+    <div class="quiz">
+      <div class="quiz-top">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div class="ring">
+            <svg width="62" height="62"><circle cx="31" cy="31" r="27" fill="none" stroke="#e7e5e4" stroke-width="6"/><circle id="ringArc" cx="31" cy="31" r="27" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="169.6"/></svg>
+            <div class="num mono" id="ringNum">0/6</div>
+          </div>
+          <div>
+            <div class="eyebrow" id="quizUnit">Ready</div>
+            <div class="quiz-q" id="quizQ">点「抽一题」开始</div>
+            <div class="quiz-h" id="quizH">建议先完成上面第 4 轮再来自测。</div>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="timer-big mono" id="quizTime" style="font-size:34px">03:00</div>
+          <div class="btn-row" style="justify-content:flex-end;margin-top:6px">
+            <button class="primary" id="btnDraw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>抽一题</button>
+            <button id="btnReveal">揭示</button>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" id="quizReveal"></div>
+      <div class="btn-row" style="margin-top:14px">
+        <button id="btnGood"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>这题会了</button>
+        <button id="btnBad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5v.01"/></svg>还需练</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="words">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">Pronunciation</div>
+        <h2>单词发音表（全部带国际音标）</h2>
+        <p>点喇叭朗读；点次数记一次跟读；标红的词是你点过的卡壳词，第 3 轮和第 5 轮专门攻它们。</p>
+      </div>
+    </div>
+    <div class="word-tools no-print">
+      <input type="search" id="wSearch" placeholder="搜索单词或中文…">
+      <button id="btnOnlyStuck">只看卡壳词</button>
+      <span class="muted" id="wCount" style="align-self:center;font-size:13px"></span>
+    </div>
+    <div class="wlist" id="wList"></div>
+  </section>
+
+  <section id="cheat">
+    <div class="sec-head no-print">
+      <div>
+        <div class="eyebrow">Last 3 minutes</div>
+        <h2>考前 3 分钟速查卡</h2>
+        <p>进考场前只背这一页：20 句骨架 + 六个起头句 + 六个关键词。</p>
+      </div>
+    </div>
+    <div class="cheat" id="cheatBox"></div>
+  </section>
+
+  <footer>
+    <div>素材来自本项目的《Oral Test 2026 - Six Topics in One Script（整合稿 v2）》：六个话题共用一副 20 句骨架，11 句一字不差。</div>
+    <div>本页为离线单文件，可直接双击打开；朗读用浏览器自带语音，安静环境下效果最好。</div>
+  </footer>
+</div>
+
+<script>
+const DATA = {"slots": [{"i": 1, "key": "open", "spk": "A", "plain": "Let's begin with the ___ question: ___?", "en": "Let's begin with the ___ question: ___?", "zh": "A：报出单元 + 抛出问题（每篇第一句，5 秒内必须说）", "fixed": false}, {"i": 2, "key": "sure", "spk": "B", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "en": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "zh": "B：好的，答案分三部分，我一条一条说", "fixed": true}, {"i": 3, "key": "go", "spk": "A", "plain": "Please go on.", "en": "Please go on.", "zh": "A：请继续", "fixed": true}, {"i": 4, "key": "p1", "spk": "B", "plain": "The first point is that ___", "en": "The first point is that ___", "zh": "B：第一点是……（后面接本篇第一点）", "fixed": false}, {"i": 5, "key": "p2", "spk": "B", "plain": "The second point is that ___", "en": "The second point is that ___", "zh": "B：第二点是……（后面接本篇第二点）", "fixed": false}, {"i": 6, "key": "p3", "spk": "B", "plain": "The third point is that ___", "en": "The third point is that ___", "zh": "B：第三点是……（后面接本篇第三点）", "fixed": false}, {"i": 7, "key": "quote", "spk": "B", "plain": "Let me quote the textbook: ___", "en": "Let me quote the textbook: ___", "zh": "B：引用课文：……（后面接本篇的课文金句）", "fixed": false}, {"i": 8, "key": "exq", "spk": "A", "plain": "Could you give an example?", "en": "Could you give an example?", "zh": "A：能给个例子吗？", "fixed": true}, {"i": 9, "key": "exb", "spk": "B", "plain": "Let me give you one concrete example.", "en": "Let me give you one concrete example.", "zh": "B：给你一个具体例子。", "fixed": true}, {"i": 10, "key": "excon", "spk": "B", "plain": "___（本篇的例子）", "en": "___（本篇的例子）", "zh": "B：（本篇那个具体例子，全篇最好记）", "fixed": false}, {"i": 11, "key": "opq", "spk": "A", "plain": "And what do you think?", "en": "And what do you think?", "zh": "A：你怎么看？", "fixed": true}, {"i": 12, "key": "opb", "spk": "B", "plain": "In my opinion, media always follow what people really need.", "en": "In my opinion, media always follow what people really need.", "zh": "B：我认为，媒体总是跟着人们真实需要走。", "fixed": true}, {"i": 13, "key": "opcon", "spk": "B", "plain": "And that is why ___", "en": "And that is why ___", "zh": "B：所以……（本篇的点题句）", "fixed": false}, {"i": 14, "key": "tipq", "spk": "A", "plain": "One more thing - any tip for us students?", "en": "One more thing - any tip for us students?", "zh": "A：还有别的建议给我们学生吗？", "fixed": true}, {"i": 15, "key": "tipb", "spk": "B", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "zh": "B：记住三个点 + 一个例子，三分钟就够。", "fixed": true}, {"i": 16, "key": "sumq", "spk": "A", "plain": "So, in short, what is the answer?", "en": "So, in short, what is the answer?", "zh": "A：简短总结一下？", "fixed": true}, {"i": 17, "key": "sumb", "spk": "B", "plain": "So the short answer is: ___", "en": "So the short answer is: ___", "zh": "B：简短答案是……（本篇的一句话结论）", "fixed": false}, {"i": 18, "key": "link", "spk": "A", "plain": "___（串到另一个话题）", "en": "___（串到另一个话题）", "zh": "A：注意和另一个话题的联系……（本篇的串场句）", "fixed": false}, {"i": 19, "key": "final", "spk": "B", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "zh": "B：这正是全书的主线：媒体跟着人的真实需要走，诚实的内容活得更久。", "fixed": true}, {"i": 20, "key": "end", "spk": "A", "plain": "Thank you. That's very clear.", "en": "Thank you. That's very clear.", "zh": "A：谢谢，讲得很清楚。", "fixed": true}], "sharedIdx": [1, 2, 7, 8, 10, 11, 13, 14, 15, 18, 19], "sameheadIdx": [3, 4, 5, 16], "topics": [{"no": 1, "unit": "Unit 1", "en": "Mass Media and Information Age", "zh": "媒介即讯息（the medium is the message）", "question": "According to the article, how do you understand the concept - the medium is the message? Explain it in your own words.", "open": "Let's begin with the Unit 1 question: what does McLuhan mean by “the medium is the message”?", "openPlain": "Let's begin with the Unit 1 question: what does McLuhan mean by “the medium is the message”?", "openZh": "咱们从第一单元的问题开始：麦克卢汉说媒介即讯息，你用自己的话怎么理解？", "end": "So the short answer is: the medium is the message, because the form of a medium shapes how people receive information and think about it.", "endPlain": "So the short answer is: the medium is the message, because the form of a medium shapes how people receive information and think about it.", "endZh": "简短答案：媒介即讯息，因为媒介的形式决定了人们接收信息、思考信息的方式。", "keys": [{"k": "form > content", "zh": "形式比内容更重要"}, {"k": "print: linear & sequential", "zh": "印刷：线性、顺序思维"}, {"k": "TV: global village", "zh": "电视：全球村"}, {"k": "user = media", "zh": "用户自己就是媒体"}], "example": "同一则新闻，报纸里事实先、分析后；短视频里画面先、字只是字幕。", "lines": [{"spk": "A", "en": "Let's begin with the Unit 1 question: what does McLuhan mean by “the medium is the message”?", "plain": "Let's begin with the Unit 1 question: what does McLuhan mean by “the medium is the message”?", "w": 17, "cum": 17}, {"spk": "B", "en": "Sure. According to the <b class='w'>article</b><span class='ipa'> /ˈɑːtɪkl/</span>, the answer has three parts. Let me take them one by one.", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "w": 17, "cum": 34}, {"spk": "A", "en": "Please go on.", "plain": "Please go on.", "w": 3, "cum": 37}, {"spk": "B", "en": "The first point is that the form of a <b class='w'>medium</b><span class='ipa'> /ˈmiːdiəm/</span> matters more than its <b class='w'>content</b><span class='ipa'> /ˈkɒntent/</span>. The medium itself changes the way we think and feel. McLuhan compares the content to “the juicy piece of meat carried by the <b class='w'>burglar</b><span class='ipa'> /ˈbɜːɡlə(r)/</span> to distract the <b class='w'>watchdog</b><span class='ipa'> /ˈwɒtdɒɡ/</span> of the mind.”", "plain": "The first point is that the form of a medium matters more than its content. The medium itself changes the way we think and feel. McLuhan compares the content to “the juicy piece of meat carried by the burglar to distract the watchdog of the mind.”", "w": 46, "cum": 83}, {"spk": "B", "en": "The second point is that different media shape thought differently. Print made people think in a <b class='w'>linear</b><span class='ipa'> /ˈlɪniə(r)/</span> and <b class='w'>sequential</b><span class='ipa'> /sɪˈkwenʃl/</span> way, and it pushed work into more <b class='w'>specialization</b><span class='ipa'> /ˌspeʃəlaɪˈzeɪʃn/</span>. Television uses picture, sound and movement together, so it is warmer and more <b class='w'>participatory</b><span class='ipa'> /pɑːˈtɪsɪpeɪtəri/</span>; McLuhan even said that TV would bring back a <b class='w'>balance</b><span class='ipa'> /ˈbæləns/</span> of our senses and turn the world into a “<b class='w'>global village</b><span class='ipa'> /ˈɡləʊbəl ˈvɪlɪdʒ/</span>.”", "plain": "The second point is that different media shape thought differently. Print made people think in a linear and sequential way, and it pushed work into more specialization. Television uses picture, sound and movement together, so it is warmer and more participatory; McLuhan even said that TV would bring back a balance of our senses and turn the world into a “global village.”", "w": 62, "cum": 145}, {"spk": "B", "en": "The third point is that the <b class='w'>user</b><span class='ipa'> /ˈjuːzə(r)/</span> is now the media. We watch short videos, we <b class='w'>scroll</b><span class='ipa'> /skrəʊl/</span> and <b class='w'>swipe</b><span class='ipa'> /swaɪp/</span>, and we make the videos and write the posts ourselves. The <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> of a video decides in one second whether to stay or to go.", "plain": "The third point is that the user is now the media. We watch short videos, we scroll and swipe, and we make the videos and write the posts ourselves. The audience of a video decides in one second whether to stay or to go.", "w": 44, "cum": 189}, {"spk": "B", "en": "Let me quote the textbook: “The effects of technology do not occur at the level of opinions or concepts, but alter sense ratios or patterns of perception steadily and without resistance.”", "plain": "Let me quote the textbook: “The effects of technology do not occur at the level of opinions or concepts, but alter sense ratios or patterns of perception steadily and without resistance.”", "w": 31, "cum": 220}, {"spk": "A", "en": "Could you give an <b class='w'>example</b><span class='ipa'> /ɪɡˈzɑːmpl/</span>?", "plain": "Could you give an example?", "w": 5, "cum": 225}, {"spk": "B", "en": "Let me give you one concrete example.", "plain": "Let me give you one concrete example.", "w": 7, "cum": 232}, {"spk": "B", "en": "The same news in a paper and on TV works in different ways: in the article the fact comes first and the analysis second, but in the video the picture comes first and the words are only a subtitle.", "plain": "The same news in a paper and on TV works in different ways: in the article the fact comes first and the analysis second, but in the video the picture comes first and the words are only a subtitle.", "w": 39, "cum": 271}, {"spk": "A", "en": "And what do you think?", "plain": "And what do you think?", "w": 5, "cum": 276}, {"spk": "B", "en": "In my opinion, media always follow what people really need.", "plain": "In my opinion, media always follow what people really need.", "w": 10, "cum": 286}, {"spk": "B", "en": "And that is why that is why the phone in your hand is more powerful than the newspaper on the table.", "plain": "And that is why that is why the phone in your hand is more powerful than the newspaper on the table.", "w": 21, "cum": 307}, {"spk": "A", "en": "One more thing - any tip for us students?", "plain": "One more thing - any tip for us students?", "w": 9, "cum": 316}, {"spk": "B", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "w": 19, "cum": 335}, {"spk": "A", "en": "So, in short, what is the answer?", "plain": "So, in short, what is the answer?", "w": 7, "cum": 342}, {"spk": "B", "en": "So the short answer is: the medium is the message, because the form of a medium shapes how people receive information and think about it.", "plain": "So the short answer is: the medium is the message, because the form of a medium shapes how people receive information and think about it.", "w": 25, "cum": 367}, {"spk": "A", "en": "And notice the link with the next topic: a newspaper is also a medium, so its daily features work on readers in exactly the same way.", "plain": "And notice the link with the next topic: a newspaper is also a medium, so its daily features work on readers in exactly the same way.", "w": 26, "cum": 393}, {"spk": "B", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "w": 22, "cum": 415}, {"spk": "A", "en": "Thank you. That's very clear.", "plain": "Thank you. That's very clear.", "w": 5, "cum": 420}], "backup": [{"when": "接在「具体例子」之后", "en": "And this is not only about the past. Every time you <b class='w'>pick up</b><span class='ipa'> /ˌpɪk ˈʌp/</span> your phone, you also pick up a new way of thinking: short videos train you to <b class='w'>judge</b><span class='ipa'> /dʒʌdʒ/</span> a story by its first three seconds, and many young people no longer wait for the whole picture before they decide to stay or to go.", "plain": "And this is not only about the past. Every time you pick up your phone, you also pick up a new way of thinking: short videos train you to judge a story by its first three seconds, and many young people no longer wait for the whole picture before they decide to stay or to go.", "zh": "而且这不只是过去的事。你每次拿起手机，同时也拿起了一种新的思维方式：短视频训练你只用前三秒就判断一个故事，很多年轻人不再等看完整幅画面才决定留下还是划走。", "w": 56}, {"when": "接在「观点」之后、总结之前", "en": "That is why I think the question is bigger than television. As long as people need to connect with one another, media will keep changing shape, and the ones that <b class='w'>outlast</b><span class='ipa'> /ˌaʊtˈlɑːst/</span> a trend are usually the ones that respect what people really need, not only what they click.", "plain": "That is why I think the question is bigger than television. As long as people need to connect with one another, media will keep changing shape, and the ones that outlast a trend are usually the ones that respect what people really need, not only what they click.", "zh": "所以我认为这个问题比电视更大。只要人需要彼此连接，媒介就会不断变形；而那些比潮流活得更久的，往往是尊重人们真实需要（而不是只关心人们点了什么）的媒介。", "w": 48}], "timing": {"total": 420, "a": 77, "b": 343, "core": 260, "bw": 104, "totalFull": 524, "m130": 4.0, "m120": 4.4, "m110": 4.8, "m100": 5.2, "baseM": 3.2, "coreM": 2.2, "corePlusM": 3.0, "bplus": 52, "blocks": [["起头句+承接", 37], ["三个要点", 152], ["课文引用", 31], ["具体例子", 51], ["观点+建议", 64], ["总结+串场收尾", 85], ["备用句（可选）", 104]], "mark": 17, "markW": 367, "cum": [17, 34, 37, 83, 145, 189, 220, 225, 232, 271, 276, 286, 307, 316, 335, 342, 367, 393, 415, 420]}}, {"no": 2, "unit": "Unit 2", "en": "Newspaper", "zh": "报纸如何维持固定的忠实读者", "question": "According to the article, how do newspapers hold constant readers? Please illustrate it in the perspective of the newspaper editors and of the newspaper readers and, if possible, of the advertisers.", "open": "Let's begin with the Unit 2 question: how do newspapers hold constant readers?", "openPlain": "Let's begin with the Unit 2 question: how do newspapers hold constant readers?", "openZh": "第二单元：报纸靠什么维持固定的忠实读者？", "end": "So the short answer is: newspapers hold their readers with daily features and a market, and the reader is really the product.", "endPlain": "So the short answer is: newspapers hold their readers with daily features and a market, and the reader is really the product.", "endZh": "简短答案：报纸靠日常特稿和广告市场留住读者，读者本身就是产品。", "keys": [{"k": "editor: printed diary of the home town", "zh": "编辑：家乡的印刷日记"}, {"k": "readers: 2 kinds + stereotypes", "zh": "读者：两类人 + 刻板印象"}, {"k": "advertisers: market", "zh": "广告主：市场就是这群读者"}, {"k": "law gives readers no right", "zh": "读者在法律上没有投诉权"}], "example": "大城市里地方日报可能有两倍于综合报的量，还按行业、宗教、民族出专刊。", "lines": [{"spk": "A", "en": "Let's begin with the Unit 2 question: how do newspapers hold constant readers?", "plain": "Let's begin with the Unit 2 question: how do newspapers hold constant readers?", "w": 13, "cum": 13}, {"spk": "B", "en": "Sure. According to the <b class='w'>article</b><span class='ipa'> /ˈɑːtɪkl/</span>, the answer has three parts. Let me take them one by one.", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "w": 17, "cum": 30}, {"spk": "A", "en": "Please go on.", "plain": "Please go on.", "w": 3, "cum": 33}, {"spk": "B", "en": "The first point is the editor. His business depends on <b class='w'>advertising</b><span class='ipa'> /ˈædvətaɪzɪŋ/</span> money, and the advertisers only pay if there is a big group of readers. So he must hold readers together, but hard news is interesting only for a short time; a paper also carries <b class='w'>society pages</b><span class='ipa'> /səˈsaɪəti peɪdʒ/</span>, stories about <b class='w'>celebrities</b><span class='ipa'> /səˈlebrəti/</span>, sports, women's pages, cooking and <b class='w'>comic strips</b><span class='ipa'> /ˈkɒmɪk strɪps/</span>. In the article's words, a newspaper becomes “the printed diary of the home town.”", "plain": "The first point is the editor. His business depends on advertising money, and the advertisers only pay if there is a big group of readers. So he must hold readers together, but hard news is interesting only for a short time; a paper also carries society pages, stories about celebrities, sports, women's pages, cooking and comic strips. In the article's words, a newspaper becomes “the printed diary of the home town.”", "w": 71, "cum": 104}, {"spk": "B", "en": "The second point is the readers. There are two kinds: some people find their own lives interesting and want local news about themselves; others find their own lives dull and live a more exciting life through the <b class='w'>glamorous</b><span class='ipa'> /ˈɡlæmərəs/</span> private lives of <b class='w'>imaginary</b><span class='ipa'> /ɪˈmædʒɪnəri/</span> people. And readers judge the news by their own experience and their own <b class='w'>stereotype</b><span class='ipa'> /ˈsteriətaɪp/</span>, because the law gives an ordinary reader no right to complain.", "plain": "The second point is the readers. There are two kinds: some people find their own lives interesting and want local news about themselves; others find their own lives dull and live a more exciting life through the glamorous private lives of imaginary people. And readers judge the news by their own experience and their own stereotype, because the law gives an ordinary reader no right to complain.", "w": 67, "cum": 171}, {"spk": "B", "en": "The third point is the advertisers. They pay for exactly this group of customers, so news gives the paper its name, but the daily features give it its readers and its <b class='w'>market</b><span class='ipa'> /ˈmɑːkɪt/</span>. The <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> of a paper is a business product before it is a public service.", "plain": "The third point is the advertisers. They pay for exactly this group of customers, so news gives the paper its name, but the daily features give it its readers and its market. The audience of a paper is a business product before it is a public service.", "w": 47, "cum": 218}, {"spk": "B", "en": "Let me quote the textbook: “There are newspapers, even in large cities, edited on the principle that the readers wish to read about themselves.”", "plain": "Let me quote the textbook: “There are newspapers, even in large cities, edited on the principle that the readers wish to read about themselves.”", "w": 24, "cum": 242}, {"spk": "A", "en": "Could you give an <b class='w'>example</b><span class='ipa'> /ɪɡˈzɑːmpl/</span>?", "plain": "Could you give an example?", "w": 5, "cum": 247}, {"spk": "B", "en": "Let me give you one concrete example.", "plain": "Let me give you one concrete example.", "w": 7, "cum": 254}, {"spk": "B", "en": "In big cities there are perhaps twice as many local dailies as general newspapers, and they are supplemented by special publications for trades, religions and nationalities.", "plain": "In big cities there are perhaps twice as many local dailies as general newspapers, and they are supplemented by special publications for trades, religions and nationalities.", "w": 26, "cum": 280}, {"spk": "A", "en": "And what do you think?", "plain": "And what do you think?", "w": 5, "cum": 285}, {"spk": "B", "en": "In my opinion, media always follow what people really need.", "plain": "In my opinion, media always follow what people really need.", "w": 10, "cum": 295}, {"spk": "B", "en": "And that is why that is why a paper sells stories about your own street instead of only distant politics.", "plain": "And that is why that is why a paper sells stories about your own street instead of only distant politics.", "w": 20, "cum": 315}, {"spk": "A", "en": "One more thing - any tip for us students?", "plain": "One more thing - any tip for us students?", "w": 9, "cum": 324}, {"spk": "B", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "w": 19, "cum": 343}, {"spk": "A", "en": "So, in short, what is the answer?", "plain": "So, in short, what is the answer?", "w": 7, "cum": 350}, {"spk": "B", "en": "So the short answer is: newspapers hold their readers with daily features and a market, and the reader is really the product.", "plain": "So the short answer is: newspapers hold their readers with daily features and a market, and the reader is really the product.", "w": 22, "cum": 372}, {"spk": "A", "en": "And notice the link with the first topic: a paper is also a medium, so its form shapes the way people read, exactly like print and television did.", "plain": "And notice the link with the first topic: a paper is also a medium, so its form shapes the way people read, exactly like print and television did.", "w": 28, "cum": 400}, {"spk": "B", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "w": 22, "cum": 422}, {"spk": "A", "en": "Thank you. That's very clear.", "plain": "Thank you. That's very clear.", "w": 5, "cum": 427}], "backup": [{"when": "接在「具体例子」之后", "en": "Think about what this means for a small local paper. It cannot compete with the Internet on breaking news, so it has to sell what the Internet cannot give: the names of your neighbours, the shops on your own street, and the schools your children walk to every morning.", "plain": "Think about what this means for a small local paper. It cannot compete with the Internet on breaking news, so it has to sell what the Internet cannot give: the names of your neighbours, the shops on your own street, and the schools your children walk to every morning.", "zh": "想想这对一份小地方报纸意味着什么。它在突发新闻上赢不了互联网，所以只能卖互联网给不了的东西：你邻居的名字、你那条街上的店铺、你孩子每天早上走过的学校。", "w": 49}, {"when": "接在「观点」之后、总结之前", "en": "And the <b class='w'>advertiser</b>s know exactly that. When a paper gives a family a piece of good local news for free, that family will look at the advertisement of the shop next to it. That is the real <b class='w'>contract</b><span class='ipa'> /ˈkɒntrækt/</span> between the paper, the reader and the advertiser, and it works both ways.", "plain": "And the advertisers know exactly that. When a paper gives a family a piece of good local news for free, that family will look at the advertisement of the shop next to it. That is the real contract between the paper, the reader and the advertiser, and it works both ways.", "zh": "而广告主正是靠这一点吃饭。报纸免费给一家人一条有用的本地新闻，这家人就会看一眼旁边那家店的广告。这就是报纸、读者和广告主之间真正的契约，而且是双向的。", "w": 51}], "timing": {"total": 427, "a": 75, "b": 352, "core": 273, "bw": 100, "totalFull": 527, "m130": 4.1, "m120": 4.4, "m110": 4.8, "m100": 5.3, "baseM": 3.3, "coreM": 2.3, "corePlusM": 3.1, "bplus": 50, "blocks": [["起头句+承接", 33], ["三个要点", 185], ["课文引用", 24], ["具体例子", 38], ["观点+建议", 63], ["总结+串场收尾", 84], ["备用句（可选）", 100]], "mark": 17, "markW": 372, "cum": [13, 30, 33, 104, 171, 218, 242, 247, 254, 280, 285, 295, 315, 324, 343, 350, 372, 400, 422, 427]}}, {"no": 3, "unit": "Unit 4", "en": "Radio", "zh": "广播与新媒体的融合", "question": "In the article, the writer illustrates the convergence of the traditional radio with other new media. Please talk about at least 3 ideas/solutions presented in the article, and how those ideas/solutions are actualized in most recent years.", "open": "Let's begin with the Unit 4 question: how should traditional radio meet new media, and how are the article's ideas working today?", "openPlain": "Let's begin with the Unit 4 question: how should traditional radio meet new media, and how are the article's ideas working today?", "openZh": "第四单元：传统广播应该怎么与新媒体融合？课文的这些想法今天做得怎么样？", "end": "So the short answer is: converge, focus on a clear theme, keep the live voice, and let the user produce the content.", "endPlain": "So the short answer is: converge, focus on a clear theme, keep the live voice, and let the user produce the content.", "endZh": "简短答案：拥抱融合、主题清楚、留住真人声音、让用户自己生产内容。", "keys": [{"k": "3 solutions: converge / thematic / live voice", "zh": "三个办法：融合、专题化、保留真人声音"}, {"k": "user = producer", "zh": "用户变成生产者"}, {"k": "interruptive ads die", "zh": "硬插广告要消失"}, {"k": "local + global", "zh": "既做本地也做全球"}], "example": "小宇宙、喜马拉雅、网易云音乐、荔枝FM 的本地化节目；很多主播都是从普通用户做起来的。", "lines": [{"spk": "A", "en": "Let's begin with the Unit 4 question: how should traditional radio meet new media, and how are the article's ideas working today?", "plain": "Let's begin with the Unit 4 question: how should traditional radio meet new media, and how are the article's ideas working today?", "w": 22, "cum": 22}, {"spk": "B", "en": "Sure. According to the <b class='w'>article</b><span class='ipa'> /ˈɑːtɪkl/</span>, the answer has three parts. Let me take them one by one.", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "w": 17, "cum": 39}, {"spk": "A", "en": "Please go on.", "plain": "Please go on.", "w": 3, "cum": 42}, {"spk": "B", "en": "The first point is to <b class='w'>embrace</b><span class='ipa'> /ɪmˈbreɪs/</span> convergence - use the Internet instead of fighting it. The second point is to focus on <b class='w'>uniqueness</b><span class='ipa'> /juːniːˈknes/</span> and <b class='w'>thematic</b><span class='ipa'> /θiˈmætɪk/</span> content, because a station needs a clear theme and its own identity. The third point is to keep radio's own strength, the <b class='w'>live</b><span class='ipa'> /laɪv/</span> human voice and real-time reporting, and combine it with new media technology.", "plain": "The first point is to embrace convergence - use the Internet instead of fighting it. The second point is to focus on uniqueness and thematic content, because a station needs a clear theme and its own identity. The third point is to keep radio's own strength, the live human voice and real-time reporting, and combine it with new media technology.", "w": 60, "cum": 102}, {"spk": "B", "en": "The article adds more ideas: the <b class='w'>user</b><span class='ipa'> /ˈjuːzə(r)/</span> should become the producer of his own show; <b class='w'>interruptive</b><span class='ipa'> /ˌɪntəˈrʌptɪv/</span> advertising should die, because a few friendly <b class='w'>sponsor</b><span class='ipa'> /ˈspɒnsə(r)/</span>s that fit the theme are better; radio should be local and global at the same time; and everything should be recorded and <b class='w'>searchable</b><span class='ipa'> /ˈsɜːtʃəbl/</span>.", "plain": "The article adds more ideas: the user should become the producer of his own show; interruptive advertising should die, because a few friendly sponsors that fit the theme are better; radio should be local and global at the same time; and everything should be recorded and searchable.", "w": 47, "cum": 149}, {"spk": "B", "en": "And the live voice is still the real treasure of radio: no recording, no streaming, no delay, a real broadcast from almost any place. The <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> of a radio show is a group of people listening together, not a file.", "plain": "And the live voice is still the real treasure of radio: no recording, no streaming, no delay, a real broadcast from almost any place. The audience of a radio show is a group of people listening together, not a file.", "w": 40, "cum": 189}, {"spk": "B", "en": "Let me quote the textbook: “Unless traditional broadcasters learn how to open themselves to the inevitable convergence with new media and the Internet they are indeed doomed to a slow and painful death.”", "plain": "Let me quote the textbook: “Unless traditional broadcasters learn how to open themselves to the inevitable convergence with new media and the Internet they are indeed doomed to a slow and painful death.”", "w": 33, "cum": 222}, {"spk": "A", "en": "Could you give an <b class='w'>example</b><span class='ipa'> /ɪɡˈzɑːmpl/</span>?", "plain": "Could you give an example?", "w": 5, "cum": 227}, {"spk": "B", "en": "Let me give you one concrete example.", "plain": "Let me give you one concrete example.", "w": 7, "cum": 234}, {"spk": "B", "en": "Look at podcast apps such as 小宇宙, 喜马拉雅, 网易云音乐 and 荔枝 FM. Many shows are clearly local - a talk show about one city or one street - and ordinary people make their own audio programmes, so many famous <b class='w'>anchor</b><span class='ipa'> /ˈæŋkə(r)/</span>s began that way.", "plain": "Look at podcast apps such as 小宇宙, 喜马拉雅, 网易云音乐 and 荔枝 FM. Many shows are clearly local - a talk show about one city or one street - and ordinary people make their own audio programmes, so many famous anchors began that way.", "w": 43, "cum": 277}, {"spk": "A", "en": "And what do you think?", "plain": "And what do you think?", "w": 5, "cum": 282}, {"spk": "B", "en": "In my opinion, media always follow what people really need.", "plain": "In my opinion, media always follow what people really need.", "w": 10, "cum": 292}, {"spk": "B", "en": "And that is why that is why people listen to a live voice in the car instead of a saved playlist.", "plain": "And that is why that is why people listen to a live voice in the car instead of a saved playlist.", "w": 21, "cum": 313}, {"spk": "A", "en": "One more thing - any tip for us students?", "plain": "One more thing - any tip for us students?", "w": 9, "cum": 322}, {"spk": "B", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "w": 19, "cum": 341}, {"spk": "A", "en": "So, in short, what is the answer?", "plain": "So, in short, what is the answer?", "w": 7, "cum": 348}, {"spk": "B", "en": "So the short answer is: converge, focus on a clear theme, keep the live voice, and let the user produce the content.", "plain": "So the short answer is: converge, focus on a clear theme, keep the live voice, and let the user produce the content.", "w": 22, "cum": 370}, {"spk": "A", "en": "And notice the link with the newspaper: a radio station, like a paper, has to hold its group of listeners with daily features.", "plain": "And notice the link with the newspaper: a radio station, like a paper, has to hold its group of listeners with daily features.", "w": 23, "cum": 393}, {"spk": "B", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "w": 22, "cum": 415}, {"spk": "A", "en": "Thank you. That's very clear.", "plain": "Thank you. That's very clear.", "w": 5, "cum": 420}], "backup": [{"when": "接在「具体例子」之后", "en": "You can hear this change in one minute of listening. In the old days you waited for your favourite programme and wrote down the time; now the show is waiting for you on your phone, and you can even leave a comment that becomes part of the next <b class='w'>episode</b><span class='ipa'> /ˈepɪsəʊd/</span> of the same programme.", "plain": "You can hear this change in one minute of listening. In the old days you waited for your favourite programme and wrote down the time; now the show is waiting for you on your phone, and you can even leave a comment that becomes part of the next episode of the same programme.", "zh": "听一分钟你就能听出这个变化。过去你要等你喜欢的节目，还要把时间记下来；现在节目在你的手机上等你，你甚至可以留言，而那条留言就成了同一档节目的下一集。", "w": 53}, {"when": "接在「观点」之后、总结之前", "en": "The search function changes the role of the listener too. A radio station that records everything is no longer only broadcasting; it is building a <b class='w'>library</b><span class='ipa'> /ˈlaɪbrəri/</span> that people can look into whenever they want, and that library is a very good reason to stay with the station.", "plain": "The search function changes the role of the listener too. A radio station that records everything is no longer only broadcasting; it is building a library that people can look into whenever they want, and that library is a very good reason to stay with the station.", "zh": "搜索功能也改变了听众的角色。一个把一切都录下来的电台，就不再只是广播，而是在建一个你想什么时候都能翻查的资料库——这个资料库，正是你继续留在这个电台的理由。", "w": 47}], "timing": {"total": 420, "a": 79, "b": 341, "core": 261, "bw": 100, "totalFull": 520, "m130": 4.0, "m120": 4.3, "m110": 4.7, "m100": 5.2, "baseM": 3.2, "coreM": 2.2, "corePlusM": 3.0, "bplus": 50, "blocks": [["起头句+承接", 42], ["三个要点", 147], ["课文引用", 33], ["具体例子", 55], ["观点+建议", 64], ["总结+串场收尾", 79], ["备用句（可选）", 100]], "mark": 17, "markW": 370, "cum": [22, 39, 42, 102, 149, 189, 222, 227, 234, 277, 282, 292, 313, 322, 341, 348, 370, 393, 415, 420]}}, {"no": 4, "unit": "Unit 5", "en": "Television", "zh": "电视行业造假该怪谁", "question": "According to the article, who should be blamed for the fakery in TV industry? And how can professionals maintain ethical behavior in challenging situations?", "open": "Let's begin with the Unit 5 question: who should be blamed for the <b class='w'>fakery</b><span class='ipa'> /ˈfeɪkəri/</span> in the TV industry, and how can professionals keep their ethics?", "openPlain": "Let's begin with the Unit 5 question: who should be blamed for the fakery in the TV industry, and how can professionals keep their ethics?", "openZh": "第五单元：电视行业的造假该怪谁？从业者在这种环境里怎么守住职业伦理？", "end": "So the short answer is: blame the industry culture, train people, keep the rules real, and ask three questions as a viewer.", "endPlain": "So the short answer is: blame the industry culture, train people, keep the rules real, and ask three questions as a viewer.", "endZh": "简短答案：怪行业文化、训练员工、规则要真、观众问三个问题。", "keys": [{"k": "blame the culture, not the juniors", "zh": "怪的是行业文化，不是新人"}, {"k": "3 reasons", "zh": "三个原因：临时化、买方需求、收视压力"}, {"k": "4 ways to stay ethical", "zh": "四种做法：培训、标注、责任到人、规则与监管"}, {"k": "viewers ask 3 questions", "zh": "观众问：谁做的、谁付钱、漏了什么"}], "example": "纪实肥皂剧给一家人加冲突和完美结局；「真实故事」系列请演员扮演当事人。", "lines": [{"spk": "A", "en": "Let's begin with the Unit 5 question: who should be blamed for the <b class='w'>fakery</b><span class='ipa'> /ˈfeɪkəri/</span> in the TV industry, and how can professionals keep their ethics?", "plain": "Let's begin with the Unit 5 question: who should be blamed for the fakery in the TV industry, and how can professionals keep their ethics?", "w": 25, "cum": 25}, {"spk": "B", "en": "Sure. According to the <b class='w'>article</b><span class='ipa'> /ˈɑːtɪkl/</span>, the answer has three parts. Let me take them one by one.", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "w": 17, "cum": 42}, {"spk": "A", "en": "Please go on.", "plain": "Please go on.", "w": 3, "cum": 45}, {"spk": "B", "en": "The first part is the blame. Do not blame only the young and untrained staff; the real blame lies in the culture of the industry.", "plain": "The first part is the blame. Do not blame only the young and untrained staff; the real blame lies in the culture of the industry.", "w": 25, "cum": 70}, {"spk": "B", "en": "The second part is the reasons. First, the “<b class='w'>casualization</b><span class='ipa'> /ˌkæʒuəlaɪˈzeɪʃn/</span>” of the industry: after <b class='w'>deregulation</b><span class='ipa'> /dɪˌreɡjʊˈleɪʃn/</span> and the coming of independent production companies, there is no formal training system, only short-term <b class='w'>contract</b><span class='ipa'> /ˈkɒntrækt/</span>s and far more people than jobs. Second, the buyers want cheap and popular programmes with a cast, with <b class='w'>jeopardy</b><span class='ipa'> /ˈdʒepədi/</span> and a clear <b class='w'>narrative arc</b><span class='ipa'> /ˈnærətɪv ɑːk/</span>, so producers create a “dramatic truth” and blur reality. Third, ratings pressure: everyone is hungry for new formats, and a new person whose idea fails quickly is <b class='w'>cast aside</b><span class='ipa'> /kɑːst əˈsaɪd/</span>.", "plain": "The second part is the reasons. First, the “casualization” of the industry: after deregulation and the coming of independent production companies, there is no formal training system, only short-term contracts and far more people than jobs. Second, the buyers want cheap and popular programmes with a cast, with jeopardy and a clear narrative arc, so producers create a “dramatic truth” and blur reality. Third, ratings pressure: everyone is hungry for new formats, and a new person whose idea fails quickly is cast aside.", "w": 83, "cum": 153}, {"spk": "B", "en": "The third part is what to do. Proper training for serious factual programmes; honest facts and clear editing rules, so any <b class='w'>reconstruction</b><span class='ipa'> /ˌriːkənˈstrʌkʃn/</span> is marked as a reconstruction; clear responsibility, because the editor and producer must be able to say no and take the blame; and rules that really work - an industry <b class='w'>code</b><span class='ipa'> /kəʊd/</span>, an independent regulator and a safe way to report a problem. The <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> needs honesty as much as the studio does.", "plain": "The third part is what to do. Proper training for serious factual programmes; honest facts and clear editing rules, so any reconstruction is marked as a reconstruction; clear responsibility, because the editor and producer must be able to say no and take the blame; and rules that really work - an industry code, an independent regulator and a safe way to report a problem. The audience needs honesty as much as the studio does.", "w": 74, "cum": 227}, {"spk": "B", "en": "Let me quote the textbook: “Honesty and integrity are nothing to do with age. The problem is the corroding culture from the buyers.”", "plain": "Let me quote the textbook: “Honesty and integrity are nothing to do with age. The problem is the corroding culture from the buyers.”", "w": 23, "cum": 250}, {"spk": "A", "en": "Could you give an <b class='w'>example</b><span class='ipa'> /ɪɡˈzɑːmpl/</span>?", "plain": "Could you give an example?", "w": 5, "cum": 255}, {"spk": "B", "en": "Let me give you one concrete example.", "plain": "Let me give you one concrete example.", "w": 7, "cum": 262}, {"spk": "B", "en": "A <b class='w'>docu-soap</b><span class='ipa'> /ˈdɒkjuː səʊp/</span> puts a camera in a family and then adds a conflict and a neat ending; a “true story” series hires actors; some talk shows even stage a phone call. And the <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> is asked to believe something arranged in advance.", "plain": "A docu-soap puts a camera in a family and then adds a conflict and a neat ending; a “true story” series hires actors; some talk shows even stage a phone call. And the audience is asked to believe something arranged in advance.", "w": 42, "cum": 304}, {"spk": "A", "en": "And what do you think?", "plain": "And what do you think?", "w": 5, "cum": 309}, {"spk": "B", "en": "In my opinion, media always follow what people really need.", "plain": "In my opinion, media always follow what people really need.", "w": 10, "cum": 319}, {"spk": "B", "en": "And that is why that is why viewers still trust the programmes that do not need a fake cliff-hanger.", "plain": "And that is why that is why viewers still trust the programmes that do not need a fake cliff-hanger.", "w": 19, "cum": 338}, {"spk": "A", "en": "One more thing - any tip for us students?", "plain": "One more thing - any tip for us students?", "w": 9, "cum": 347}, {"spk": "B", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "w": 19, "cum": 366}, {"spk": "A", "en": "So, in short, what is the answer?", "plain": "So, in short, what is the answer?", "w": 7, "cum": 373}, {"spk": "B", "en": "So the short answer is: blame the industry culture, train people, keep the rules real, and ask three questions as a viewer.", "plain": "So the short answer is: blame the industry culture, train people, keep the rules real, and ask three questions as a viewer.", "w": 22, "cum": 395}, {"spk": "A", "en": "And notice the link with the film unit: television and film share the same audience, but the script and the rules are two different stories.", "plain": "And notice the link with the film unit: television and film share the same audience, but the script and the rules are two different stories.", "w": 25, "cum": 420}, {"spk": "B", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "w": 22, "cum": 442}, {"spk": "A", "en": "Thank you. That's very clear.", "plain": "Thank you. That's very clear.", "w": 5, "cum": 447}], "backup": [{"when": "接在「具体例子」之后", "en": "The <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> is not fooled for long. When people compare what they see on the screen with what really happens on their own street, the gap becomes harder and harder to hide, and a programme that has lied once loses the trust of the whole community for a very long time.", "plain": "The audience is not fooled for long. When people compare what they see on the screen with what really happens on their own street, the gap becomes harder and harder to hide, and a programme that has lied once loses the trust of the whole community for a very long time.", "zh": "观众骗不了多久。当人们把屏幕上看到的和自己街上的真实情况一比，差距越来越难掩盖；而一个撒过谎的节目，会在很长时间里失去整个社区的信任。", "w": 51}, {"when": "接在「观点」之后、总结之前", "en": "So the real solution is not only better rules on paper. It is a working <b class='w'>culture</b><span class='ipa'> /ˈkʌltʃə(r)/</span> where a young writer can say 「this does not feel true」 without losing his job, because a person who is willing to ask that question is exactly what the whole industry needs.", "plain": "So the real solution is not only better rules on paper. It is a working culture where a young writer can say 「this does not feel true」 without losing his job, because a person who is willing to ask that question is exactly what the whole industry needs.", "zh": "所以真正的办法不只是纸面上的好规则，而是一种能运转的行业文化：年轻编剧说「这感觉不对」也不会丢工作——因为敢问这个问题的人，正是整个行业最需要的。", "w": 48}], "timing": {"total": 447, "a": 84, "b": 363, "core": 298, "bw": 99, "totalFull": 546, "m130": 4.2, "m120": 4.5, "m110": 5.0, "m100": 5.5, "baseM": 3.4, "coreM": 2.5, "corePlusM": 3.3, "bplus": 50, "blocks": [["起头句+承接", 45], ["三个要点", 182], ["课文引用", 23], ["具体例子", 54], ["观点+建议", 62], ["总结+串场收尾", 81], ["备用句（可选）", 99]], "mark": 15, "markW": 366, "cum": [25, 42, 45, 70, 153, 227, 250, 255, 262, 304, 309, 319, 338, 347, 366, 373, 395, 420, 442, 447]}}, {"no": 5, "unit": "Unit 6", "en": "Film", "zh": "什么造就一位成功的编剧", "question": "According to the article, what makes a successful playwright? Illustrate your ideas with some examples.", "open": "Let's begin with the Unit 6 question: according to the article, what makes a successful playwright?", "openPlain": "Let's begin with the Unit 6 question: according to the article, what makes a successful playwright?", "openZh": "第六单元：按课文，什么造就一位成功的编剧？请举例说明。", "end": "So the short answer is: write what you know, write a lot, and let the quality of the work rise to the top.", "endPlain": "So the short answer is: write what you know, write a lot, and let the quality of the work rise to the top.", "endZh": "简短答案：写你熟悉的东西，多写，让作品的质量自己浮上来。", "keys": [{"k": "script > structure", "zh": "剧本比结构更重要"}, {"k": "write what you know", "zh": "写你熟悉的生活"}, {"k": "2 myths", "zh": "两个误区：追潮流、必须出名"}, {"k": "agents: many ways", "zh": "经纪人有很多条路"}], "example": "《寻梦环游记》靠墨西哥文化与家庭故事；《我不是药神》来自导演见过的真实病人。", "lines": [{"spk": "A", "en": "Let's begin with the Unit 6 question: according to the article, what makes a successful playwright?", "plain": "Let's begin with the Unit 6 question: according to the article, what makes a successful playwright?", "w": 16, "cum": 16}, {"spk": "B", "en": "Sure. According to the <b class='w'>article</b><span class='ipa'> /ˈɑːtɪkl/</span>, the answer has three parts. Let me take them one by one.", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "w": 17, "cum": 33}, {"spk": "A", "en": "Please go on.", "plain": "Please go on.", "w": 3, "cum": 36}, {"spk": "B", "en": "The first point is that structure matters, but what separates a great screenplay from a good one is the <b class='w'>script</b><span class='ipa'> /skrɪpt/</span> itself: the writer makes the <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> care about the people and keeps them reading. A great script has great <b class='w'>dialogue</b><span class='ipa'> /ˈdaɪəlɒɡ/</span>, interesting subject matter, <b class='w'>sympathetic</b><span class='ipa'> /ˌsɪmpəˈθetɪk/</span> characters and real <b class='w'>passion</b><span class='ipa'> /ˈpæʃn/</span> for the story, and her rule is simple - write what you know.", "plain": "The first point is that structure matters, but what separates a great screenplay from a good one is the script itself: the writer makes the audience care about the people and keeps them reading. A great script has great dialogue, interesting subject matter, sympathetic characters and real passion for the story, and her rule is simple - write what you know.", "w": 61, "cum": 97}, {"spk": "B", "en": "The second point is the two myths. One, you must write for the current <b class='w'>trend</b><span class='ipa'> /trend/</span> to get attention - no, the industry moves at lightning speed, and the trend may be over before the film reaches the street. Two, you must be famous - no, the young <b class='w'>playwright</b><span class='ipa'> /ˈpleɪraɪt/</span> she hired had never written a screenplay, and his fresh voice inspired her to take a chance. It is really about the quality of the work.", "plain": "The second point is the two myths. One, you must write for the current trend to get attention - no, the industry moves at lightning speed, and the trend may be over before the film reaches the street. Two, you must be famous - no, the young playwright she hired had never written a screenplay, and his fresh voice inspired her to take a chance. It is really about the quality of the work.", "w": 74, "cum": 171}, {"spk": "B", "en": "The third point is the practical side. An <b class='w'>agent</b><span class='ipa'> /ˈeɪdʒənt/</span> comes in many ways - who you know, being in the right place at the right time, self-promotion or luck - and her advice is to stop worrying about the agent and write something wonderful, because good work will rise to the top. The <b class='w'>user</b><span class='ipa'> /ˈjuːzə(r)/</span> of a script is the reader who never sleeps.", "plain": "The third point is the practical side. An agent comes in many ways - who you know, being in the right place at the right time, self-promotion or luck - and her advice is to stop worrying about the agent and write something wonderful, because good work will rise to the top. The user of a script is the reader who never sleeps.", "w": 63, "cum": 234}, {"spk": "B", "en": "Let me quote the textbook: “Concentrating on writing quality scripts will give you the best chance for longevity as a writer.”", "plain": "Let me quote the textbook: “Concentrating on writing quality scripts will give you the best chance for longevity as a writer.”", "w": 21, "cum": 255}, {"spk": "A", "en": "Could you give an <b class='w'>example</b><span class='ipa'> /ɪɡˈzɑːmpl/</span>?", "plain": "Could you give an example?", "w": 5, "cum": 260}, {"spk": "B", "en": "Let me give you one concrete example.", "plain": "Let me give you one concrete example.", "w": 7, "cum": 267}, {"spk": "B", "en": "Take Coco, 《寻梦环游记》: the family story and Mexican culture are what the writers really knew. Take 《我不是药神》: the story came from the real patients the director had met.", "plain": "Take Coco, 《寻梦环游记》: the family story and Mexican culture are what the writers really knew. Take 《我不是药神》: the story came from the real patients the director had met.", "w": 28, "cum": 295}, {"spk": "A", "en": "And what do you think?", "plain": "And what do you think?", "w": 5, "cum": 300}, {"spk": "B", "en": "In my opinion, media always follow what people really need.", "plain": "In my opinion, media always follow what people really need.", "w": 10, "cum": 310}, {"spk": "B", "en": "And that is why that is why a true story still beats a perfect special effect at the box office.", "plain": "And that is why that is why a true story still beats a perfect special effect at the box office.", "w": 20, "cum": 330}, {"spk": "A", "en": "One more thing - any tip for us students?", "plain": "One more thing - any tip for us students?", "w": 9, "cum": 339}, {"spk": "B", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "w": 19, "cum": 358}, {"spk": "A", "en": "So, in short, what is the answer?", "plain": "So, in short, what is the answer?", "w": 7, "cum": 365}, {"spk": "B", "en": "So the short answer is: write what you know, write a lot, and let the quality of the work rise to the top.", "plain": "So the short answer is: write what you know, write a lot, and let the quality of the work rise to the top.", "w": 23, "cum": 388}, {"spk": "A", "en": "And notice the link with television: TV and film share the same audience, but the script comes first and the studio rules come second.", "plain": "And notice the link with television: TV and film share the same audience, but the script comes first and the studio rules come second.", "w": 24, "cum": 412}, {"spk": "B", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "w": 22, "cum": 434}, {"spk": "A", "en": "Thank you. That's very clear.", "plain": "Thank you. That's very clear.", "w": 5, "cum": 439}], "backup": [{"when": "接在「具体例子」之后", "en": "You can see this in the films that people still love years later. The story may be very small, but the people inside it are real: a family, a doctor, a group of neighbours. The special <b class='w'>effects</b><span class='ipa'> /ɪˈfekts/</span> become old-fashioned and a little funny, and the writing is still there.", "plain": "You can see this in the films that people still love years later. The story may be very small, but the people inside it are real: a family, a doctor, a group of neighbours. The special effects become old-fashioned and a little funny, and the writing is still there.", "zh": "这一点在多年以后人们仍然喜欢的电影里看得见。故事可能很小，但里面的人是真实的：一个家庭、一个医生、几个邻居。特效会变旧、变得有点可笑，而剧本还在。", "w": 49}, {"when": "接在「观点」之后、总结之前", "en": "And what about the <b class='w'>agent</b><span class='ipa'> /ˈeɪdʒənt/</span>? I would tell a young writer to spend those weeks writing instead of waiting for a door to open. The first script is never the one that gets you in; the tenth one, the one you can no longer stop writing, is the one that people remember.", "plain": "And what about the agent? I would tell a young writer to spend those weeks writing instead of waiting for a door to open. The first script is never the one that gets you in; the tenth one, the one you can no longer stop writing, is the one that people remember.", "zh": "那经纪人呢？我会告诉年轻编剧：把那几个星期用来写作，而不是等着某扇门打开。第一部剧本从来不是带你进门的那一部；第十部——你停不下来写的那一部——才是被人记住的那一部。", "w": 52}], "timing": {"total": 439, "a": 74, "b": 365, "core": 292, "bw": 101, "totalFull": 540, "m130": 4.2, "m120": 4.5, "m110": 4.9, "m100": 5.4, "baseM": 3.4, "coreM": 2.4, "corePlusM": 3.3, "bplus": 50, "blocks": [["起头句+承接", 36], ["三个要点", 198], ["课文引用", 21], ["具体例子", 40], ["观点+建议", 63], ["总结+串场收尾", 81], ["备用句（可选）", 101]], "mark": 16, "markW": 365, "cum": [16, 33, 36, 97, 171, 234, 255, 260, 267, 295, 300, 310, 330, 339, 358, 365, 388, 412, 434, 439]}}, {"no": 6, "unit": "SF and Technologies", "en": "Science Fiction and Technology", "zh": "科技公司如何从科幻获得灵感", "question": "According to the article, how do the tech companies seek inspirations from science fiction while developing new technologies?", "open": "Let's begin with the SF question: how do tech companies get their <b class='w'>inspiration</b><span class='ipa'> /ˌɪnspəˈreɪʃn/</span> from science fiction?", "openPlain": "Let's begin with the SF question: how do tech companies get their inspiration from science fiction?", "openZh": "最后一题：科技公司开发新技术时，怎么从科幻小说里获得灵感？", "end": "So the short answer is: read the future report early, take the good ideas, and keep the warnings.", "endPlain": "So the short answer is: read the future report early, take the good ideas, and keep the warnings.", "endZh": "简短答案：早点读未来报告，采纳好点子，也记住那些警告。", "keys": [{"k": "future report", "zh": "科幻 = 未来报告"}, {"k": "video phone / touch screen / voice / VR", "zh": "视频电话、触屏、语音、VR"}, {"k": "1984 & Brave New World", "zh": "反面警告：监控、药物、隐私"}, {"k": "三体 · 流浪地球", "zh": "刘慈欣与《流浪地球》"}], "example": "《2001太空漫游》里的视频电话，AT&T 1960 年代真造过；HAL 9000 是 Siri、小爱同学、Alexa 的亲戚。", "lines": [{"spk": "A", "en": "Let's begin with the SF question: how do tech companies get their <b class='w'>inspiration</b><span class='ipa'> /ˌɪnspəˈreɪʃn/</span> from science fiction?", "plain": "Let's begin with the SF question: how do tech companies get their inspiration from science fiction?", "w": 16, "cum": 16}, {"spk": "B", "en": "Sure. According to the <b class='w'>article</b><span class='ipa'> /ˈɑːtɪkl/</span>, the answer has three parts. Let me take them one by one.", "plain": "Sure. According to the article, the answer has three parts. Let me take them one by one.", "w": 17, "cum": 33}, {"spk": "A", "en": "Please go on.", "plain": "Please go on.", "w": 3, "cum": 36}, {"spk": "B", "en": "The first point is the definition: science fiction works like a future report. The writer imagines a technology first, and engineers build it later.", "plain": "The first point is the definition: science fiction works like a future report. The writer imagines a technology first, and engineers build it later.", "w": 24, "cum": 60}, {"spk": "B", "en": "The second point is the examples. The video phone appears in 2001: A Space Odyssey, and AT&amp;T really built one in the 1960s. Old stories show people writing with a finger on a flat screen, which became the first digital notepad and later the phone touch screen. HAL 9000 and the computer voice of Star Trek are close relatives of Siri, 小爱同学 and Amazon Echo. And Snow Crash describes a world the <b class='w'>audience</b><span class='ipa'> /ˈɔːdiəns/</span> enters with a <b class='w'>device</b><span class='ipa'> /dɪˈvaɪs/</span> you wear.", "plain": "The second point is the examples. The video phone appears in 2001: A Space Odyssey, and AT&T really built one in the 1960s. Old stories show people writing with a finger on a flat screen, which became the first digital notepad and later the phone touch screen. HAL 9000 and the computer voice of Star Trek are close relatives of Siri, 小爱同学 and Amazon Echo. And Snow Crash describes a world the audience enters with a device you wear.", "w": 79, "cum": 139}, {"spk": "B", "en": "The third point is the warning side. 1984 warns us about <b class='w'>surveillance</b><span class='ipa'> /sɜːˈveɪləns/</span>, Brave New World warns about drugs and the loss of <b class='w'>privacy</b><span class='ipa'> /ˈprɪvəsi/</span>, and many stories ask what happens if a machine does not follow human rules. That is why companies ask writers for help. Every <b class='w'>user</b><span class='ipa'> /ˈjuːzə(r)/</span> of a new technology should ask the same questions the writers ask.", "plain": "The third point is the warning side. 1984 warns us about surveillance, Brave New World warns about drugs and the loss of privacy, and many stories ask what happens if a machine does not follow human rules. That is why companies ask writers for help. Every user of a new technology should ask the same questions the writers ask.", "w": 59, "cum": 198}, {"spk": "B", "en": "Let me quote the textbook: “Science fiction is often a future report: a writer imagines a technology first, and years later engineers build something similar.”", "plain": "Let me quote the textbook: “Science fiction is often a future report: a writer imagines a technology first, and years later engineers build something similar.”", "w": 25, "cum": 223}, {"spk": "A", "en": "Could you give an <b class='w'>example</b><span class='ipa'> /ɪɡˈzɑːmpl/</span>?", "plain": "Could you give an example?", "w": 5, "cum": 228}, {"spk": "B", "en": "Let me give you one concrete example.", "plain": "Let me give you one concrete example.", "w": 7, "cum": 235}, {"spk": "B", "en": "Space travel was imagined in Jules Verne and H. G. Wells long before it was real, and some companies now hire science-fiction writers as advisers.", "plain": "Space travel was imagined in Jules Verne and H. G. Wells long before it was real, and some companies now hire science-fiction writers as advisers.", "w": 25, "cum": 260}, {"spk": "A", "en": "And what do you think?", "plain": "And what do you think?", "w": 5, "cum": 265}, {"spk": "B", "en": "In my opinion, media always follow what people really need.", "plain": "In my opinion, media always follow what people really need.", "w": 10, "cum": 275}, {"spk": "B", "en": "And that is why that is why a good science-fiction story is often the first sketch of a product.", "plain": "And that is why that is why a good science-fiction story is often the first sketch of a product.", "w": 19, "cum": 294}, {"spk": "A", "en": "One more thing - any tip for us students?", "plain": "One more thing - any tip for us students?", "w": 9, "cum": 303}, {"spk": "B", "en": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "plain": "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.", "w": 19, "cum": 322}, {"spk": "A", "en": "So, in short, what is the answer?", "plain": "So, in short, what is the answer?", "w": 7, "cum": 329}, {"spk": "B", "en": "So the short answer is: read the future report early, take the good ideas, and keep the warnings.", "plain": "So the short answer is: read the future report early, take the good ideas, and keep the warnings.", "w": 18, "cum": 347}, {"spk": "A", "en": "And notice the link with the first topic: the phone in your hand is a medium, and science fiction is one of the places where new media get their shape.", "plain": "And notice the link with the first topic: the phone in your hand is a medium, and science fiction is one of the places where new media get their shape.", "w": 30, "cum": 377}, {"spk": "B", "en": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "plain": "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.", "w": 22, "cum": 399}, {"spk": "A", "en": "Thank you. That's very clear.", "plain": "Thank you. That's very clear.", "w": 5, "cum": 404}], "backup": [{"when": "接在「具体例子」之后", "en": "You can see it in the products we use every day. The idea of a voice <b class='w'>assistant</b><span class='ipa'> /əˈsɪstənt/</span> came from stories about machines that talk, and the idea of <b class='w'>virtual</b><span class='ipa'> /ˈvɜːtʃuəl/</span> glasses came from decades of stories about seeing another world. Fiction gives the <b class='w'>engineers</b><span class='ipa'> /ˌendʒɪˈnɪəz/</span> a picture to build.", "plain": "You can see it in the products we use every day. The idea of a voice assistant came from stories about machines that talk, and the idea of virtual glasses came from decades of stories about seeing another world. Fiction gives the engineers a picture to build.", "zh": "这一点在我们每天用的产品里就能看到。语音助手的想法来自会说话的机器的故事，虚拟眼镜的想法来自几十年前关于「进入另一个世界」的故事。小说给工程师一张可以照着建的图纸。", "w": 47}, {"when": "接在「观点」之后、总结之前", "en": "But science fiction also does something that no report can do: it makes us argue about the result before it arrives. If a new machine can read our thoughts, who should be allowed to know? The writers ask these questions years early, and that is exactly why companies keep them in the room.", "plain": "But science fiction also does something that no report can do: it makes us argue about the result before it arrives. If a new machine can read our thoughts, who should be allowed to know? The writers ask these questions years early, and that is exactly why companies keep them in the room.", "zh": "但科幻还做了报告做不到的事：在结果到来之前就让我们为它争论。如果新机器能读懂你的想法，谁该被允许知道？作家们提前很多年就问这些问题——这正是公司愿意把他们请进会议室的原因。", "w": 53}], "timing": {"total": 404, "a": 80, "b": 324, "core": 248, "bw": 100, "totalFull": 504, "m130": 3.9, "m120": 4.2, "m110": 4.6, "m100": 5.0, "baseM": 3.1, "coreM": 2.1, "corePlusM": 2.9, "bplus": 50, "blocks": [["起头句+承接", 36], ["三个要点", 162], ["课文引用", 25], ["具体例子", 37], ["观点+建议", 62], ["总结+串场收尾", 82], ["备用句（可选）", 100]], "mark": 18, "markW": 377, "cum": [16, 33, 36, 60, 139, 198, 223, 228, 235, 260, 265, 275, 294, 303, 322, 329, 347, 377, 399, 404]}}], "words": [{"w": "article", "ipa": "/ˈɑːtɪkl/", "zh": "n. （课文）文章", "topics": [1, 2, 3, 4, 5, 6]}, {"w": "medium", "ipa": "/ˈmiːdiəm/", "zh": "n. 媒介；媒体", "topics": [1]}, {"w": "media", "ipa": "/ˈmiːdiə/", "zh": "n. 媒体；传媒（复数 media）", "topics": [1, 2, 3, 4, 5, 6]}, {"w": "content", "ipa": "/ˈkɒntent/", "zh": "n. 内容", "topics": [1]}, {"w": "burglar", "ipa": "/ˈbɜːɡlə(r)/", "zh": "n. 窃贼", "topics": [1]}, {"w": "watchdog", "ipa": "/ˈwɒtdɒɡ/", "zh": "n. 看门狗", "topics": [1]}, {"w": "linear", "ipa": "/ˈlɪniə(r)/", "zh": "adj. 线性的；按顺序的", "topics": [1]}, {"w": "sequential", "ipa": "/sɪˈkwenʃl/", "zh": "adj. 连续的；按顺序的", "topics": [1]}, {"w": "specialization", "ipa": "/ˌspeʃəlaɪˈzeɪʃn/", "zh": "n. 专业化；分工", "topics": [1]}, {"w": "participatory", "ipa": "/pɑːˈtɪsɪpeɪtəri/", "zh": "adj. 参与式的；互动的", "topics": [1]}, {"w": "balance", "ipa": "/ˈbæləns/", "zh": "n. 平衡", "topics": [1]}, {"w": "global village", "ipa": "/ˈɡləʊbəl ˈvɪlɪdʒ/", "zh": "n. 全球村", "topics": [1]}, {"w": "user", "ipa": "/ˈjuːzə(r)/", "zh": "n. 用户", "topics": [1, 2, 3, 4, 5, 6]}, {"w": "audience", "ipa": "/ˈɔːdiəns/", "zh": "n. 观众；听众", "topics": [1, 2, 3, 4, 5, 6]}, {"w": "scroll", "ipa": "/skrəʊl/", "zh": "v. 滚动屏幕", "topics": [1]}, {"w": "swipe", "ipa": "/swaɪp/", "zh": "v. 滑动屏幕", "topics": [1]}, {"w": "example", "ipa": "/ɪɡˈzɑːmpl/", "zh": "n. 例子", "topics": [1, 2, 3, 4, 5, 6]}, {"w": "advertising", "ipa": "/ˈædvətaɪzɪŋ/", "zh": "n. 广告；广告业", "topics": [2]}, {"w": "society pages", "ipa": "/səˈsaɪəti peɪdʒ/", "zh": "n. 社交版；社会新闻版", "topics": [2]}, {"w": "celebrities", "ipa": "/səˈlebrəti/", "zh": "n. 名人", "topics": [2]}, {"w": "comic strips", "ipa": "/ˈkɒmɪk strɪps/", "zh": "n. 连环漫画", "topics": [2]}, {"w": "glamorous", "ipa": "/ˈɡlæmərəs/", "zh": "adj. 光鲜亮丽的；迷人的", "topics": [2]}, {"w": "imaginary", "ipa": "/ɪˈmædʒɪnəri/", "zh": "adj. 想象的；虚构的", "topics": [2]}, {"w": "stereotype", "ipa": "/ˈsteriətaɪp/", "zh": "n. 刻板印象", "topics": [2]}, {"w": "market", "ipa": "/ˈmɑːkɪt/", "zh": "n. 市场；客源", "topics": [2]}, {"w": "embrace", "ipa": "/ɪmˈbreɪs/", "zh": "v. 欣然接受；拥抱", "topics": [3]}, {"w": "uniqueness", "ipa": "/juːniːˈknes/", "zh": "n. 独特性", "topics": [3]}, {"w": "thematic", "ipa": "/θiˈmætɪk/", "zh": "adj. 主题的；专题的", "topics": [3]}, {"w": "live", "ipa": "/laɪv/", "zh": "adj. 现场的；实时的", "topics": [3]}, {"w": "interruptive", "ipa": "/ˌɪntəˈrʌptɪv/", "zh": "adj. 打断人的；强行插入的", "topics": [3]}, {"w": "sponsor", "ipa": "/ˈspɒnsə(r)/", "zh": "n. 赞助商；广告主", "topics": [3]}, {"w": "searchable", "ipa": "/ˈsɜːtʃəbl/", "zh": "adj. 可检索的", "topics": [3]}, {"w": "anchor", "ipa": "/ˈæŋkə(r)/", "zh": "n. 主持人；播音员", "topics": [3]}, {"w": "niche", "ipa": "/niːʃ/", "zh": "n. 细分领域；小众市场", "topics": [3]}, {"w": "fakery", "ipa": "/ˈfeɪkəri/", "zh": "n. 造假；弄虚作假", "topics": [4]}, {"w": "casualization", "ipa": "/ˌkæʒuəlaɪˈzeɪʃn/", "zh": "n. 临时化；随意化", "topics": [4]}, {"w": "deregulation", "ipa": "/dɪˌreɡjʊˈleɪʃn/", "zh": "n. 放松管制", "topics": [4]}, {"w": "contract", "ipa": "/ˈkɒntrækt/", "zh": "n. 合同；合约", "topics": [4]}, {"w": "jeopardy", "ipa": "/ˈdʒepədi/", "zh": "n. 悬念", "topics": [4]}, {"w": "narrative arc", "ipa": "/ˈnærətɪv ɑːk/", "zh": "n. 故事线；叙事弧线", "topics": [4]}, {"w": "cast aside", "ipa": "/kɑːst əˈsaɪd/", "zh": "v. 抛弃；冷处理", "topics": [4]}, {"w": "reconstruction", "ipa": "/ˌriːkənˈstrʌkʃn/", "zh": "n. 重演；场景重建", "topics": [4]}, {"w": "docu-soap", "ipa": "/ˈdɒkjuː səʊp/", "zh": "n. 纪实肥皂剧", "topics": [4]}, {"w": "code", "ipa": "/kəʊd/", "zh": "n. 行业规范；守则", "topics": [4]}, {"w": "regulator", "ipa": "/ˈreɡjuleɪtə(r)/", "zh": "n. 监管机构", "topics": [4]}, {"w": "script", "ipa": "/skrɪpt/", "zh": "n. 剧本；脚本", "topics": [5]}, {"w": "dialogue", "ipa": "/ˈdaɪəlɒɡ/", "zh": "n. 对话；对白", "topics": [5]}, {"w": "sympathetic", "ipa": "/ˌsɪmpəˈθetɪk/", "zh": "adj. 惹人同情的", "topics": [5]}, {"w": "passion", "ipa": "/ˈpæʃn/", "zh": "n. 热情；激情", "topics": [5]}, {"w": "trend", "ipa": "/trend/", "zh": "n. 潮流；趋势", "topics": [5]}, {"w": "playwright", "ipa": "/ˈpleɪraɪt/", "zh": "n. 剧作家；编剧", "topics": [5]}, {"w": "agent", "ipa": "/ˈeɪdʒənt/", "zh": "n. 经纪人；代理人", "topics": [5]}, {"w": "query letter", "ipa": "/ˈkwiəri ˌletə(r)/", "zh": "n. 查询信；自荐信", "topics": [5]}, {"w": "inspiration", "ipa": "/ˌɪnspəˈreɪʃn/", "zh": "n. 灵感；启发", "topics": [6]}, {"w": "device", "ipa": "/dɪˈvaɪs/", "zh": "n. 设备；装置", "topics": [6]}, {"w": "surveillance", "ipa": "/sɜːˈveɪləns/", "zh": "n. 监视；监控", "topics": [6]}, {"w": "privacy", "ipa": "/ˈprɪvəsi/", "zh": "n. 隐私", "topics": [6]}, {"w": "engineer", "ipa": "/ˌendʒɪˈnɪə(r)/", "zh": "n. 工程师", "topics": [6]}, {"w": "rocket", "ipa": "/ˈrɒkɪt/", "zh": "n. 火箭", "topics": [6]}, {"w": "scale", "ipa": "/skeɪl/", "zh": "n. 规模；体量", "topics": [6]}, {"w": "pick up", "ipa": "/ˌpɪk ˈʌp/", "zh": "phr. 拿起；拿起（手机）", "topics": [1]}, {"w": "judge", "ipa": "/dʒʌdʒ/", "zh": "v. 判断；评判", "topics": [1]}, {"w": "outlast", "ipa": "/ˌaʊtˈlɑːst/", "zh": "v. 比……持续得更久", "topics": [1]}, {"w": "advertisers", "ipa": "/ədˈvaɪzəz/", "zh": "n. 广告主（复数）", "topics": [2]}, {"w": "episode", "ipa": "/ˈepɪsəʊd/", "zh": "n. 一集；一期节目", "topics": [3]}, {"w": "library", "ipa": "/ˈlaɪbrəri/", "zh": "n. 资料库；节目库", "topics": [3]}, {"w": "culture", "ipa": "/ˈkʌltʃə(r)/", "zh": "n. 文化；行业风气", "topics": [4]}, {"w": "effects", "ipa": "/ɪˈfekts/", "zh": "n. 特效；效果", "topics": [5]}, {"w": "assistant", "ipa": "/əˈsɪstənt/", "zh": "n. 助手", "topics": [6]}, {"w": "virtual", "ipa": "/ˈvɜːtʃuəl/", "zh": "adj. 虚拟的；虚拟现实的", "topics": [6]}, {"w": "engineers", "ipa": "/ˌendʒɪˈnɪəz/", "zh": "n. 工程师（复数）", "topics": [6]}], "rounds": [{"no": 1, "title": "读音关：先把 6 个起头句读顺", "start": 0, "end": 15, "min": 15, "do": ["跟读 6 个起头句，每个 3 遍，只求嘴顺不求快", "读 11 句死记的固定句：sure / go / exq / exb / opq / opb / tipq / tipb / sumq / final / end", "卡住的词当场记在发音表里，点 ★ 标红"], "gate": "6 个起头句都能不看稿说出来，且不卡超过 1 秒。", "fix": "别背整段，先死磕 6 个起头句；起头句说不出来，考场第一句就废。"}, {"no": 2, "title": "骨架关①：只背 20 个位置", "start": 15, "end": 45, "min": 30, "do": ["只看「20 句骨架」表，每句读 3 遍：11 句死记背到一字不差", "9 个换内容的位置只背句头和空（…that ___ / So the short answer is: ___）", "合上网页默背一遍：给一个位置编号，你说出该位置的话"], "gate": "11 句死记一字不差；9 个句头能接出内容位。", "fix": "背不住就放慢：把 20 个位置分成 4 组，每组 5 个，一组一组过，别从头到尾刷。"}, {"no": 3, "title": "休息 + 发音攻坚（15 分钟）", "start": 45, "end": 60, "min": 15, "do": ["离开屏幕，喝口水，站起来活动 2 分钟", "回发音表：只练标红的卡壳词，每词朗读 2 遍 + 跟读 2 遍", "难词读准：McLuhan、docu-soap、narrative arc、screenwriter、surveillance、privacy、stereotype、niche"], "gate": "标红的词全部能开口读出，发音表里被跟读 ≥2 次。", "fix": "一个词读 5 遍还没顺，就先跳过，最后一轮再来；不要在一两个词上耗掉 10 分钟。"}, {"no": 4, "title": "六题骨架：每题 7 分钟（45 分钟）", "start": 60, "end": 105, "min": 45, "do": ["按六张话题卡，一题一题来：起头句 → 4 个关键词 → 1 个例子 → 收尾句", "每题限时 7 分钟：3 分钟讲内容 + 2 分钟回看漏了什么 + 2 分钟重讲一遍", "两人对练最好：A 抽题、B 讲，然后交换"], "gate": "六题都能按「起头句—关键词—例子—收尾句」讲完，不看稿。", "fix": "某题讲不顺，就只把这一题的 3 个点重讲 2 遍，然后过下一题，别停下来死磕。"}, {"no": 5, "title": "休息 + 专名攻坚（15 分钟）", "start": 105, "end": 120, "min": 15, "do": ["休息 3 分钟", "专名专项：Coco、Interstellar、《我不是药神》、《三体》、《流浪地球》", "加练本轮最容易忘的 3 个关键词，再复述一次那一题"], "gate": "专名不卡壳；最弱的 3 个关键词能脱口而出。", "fix": "专名不会读就换成描述：「一部关于墨西哥家庭和亡灵节的动画」，别硬背发音。"}, {"no": 6, "title": "脱稿实战：3 分钟一题（45 分钟）", "start": 120, "end": 165, "min": 45, "do": ["用上面的「抽题自测」抽题，手机录音，每题 3 分钟讲完", "回放只听三件事：有没有说满 2 分半、关键词齐不齐、哪里卡了 3 秒以上", "卡住的那题当场重讲一遍，用「救场句」救回来"], "gate": "六题各录一遍，每条都 ≥2 分半、且卡顿不超过 1 次。", "fix": "卡住时先说救场句（Let me give you one concrete example…）再接例子，考官不会因为你停顿扣分。"}, {"no": 7, "title": "速查卡收尾（15 分钟）", "start": 165, "end": 180, "min": 15, "do": ["只看「考前 3 分钟速查卡」：20 句骨架过一遍", "六句死记（sure / opb / tipb / final 等）再读 2 遍", "把仍然不熟的句子圈出来，最后 3 分钟只念圈出来的"], "gate": "20 句骨架闭眼能过；6 个起头句随时能说。", "fix": "最后 15 分钟不要学新内容，只做减法：把不熟的句子删掉，用「关键词 + 一个例子」保底。"}], "rescue": ["Let me put it another way...", "The article says something like this...", "If I remember correctly...", "The best example I can think of is...", "Let me give you one concrete example..."], "ipa": {"__w": {"reader": "ˈriːdə", "hire": "ˈhaɪə", "posts": "ˈpəʊsts", "concepts": "ˈkɒnsepts", "its": "ɪts", "lightning": "ˈlaɪtnɪŋ", "broadcasting": "ˈbrɔːdkɑːstɪŋ", "effects": "ɪˈfekts", "alter": "ˈɒltə", "person": "ˈpɜːsən", "identity": "aɪˈdentɪtɪ", "distant": "ˈdɪstənt", "wrote": "ˈrəʊt", "good": "ˈɡʊd", "trend": "trend", "had": "həd", "adds": "ˈædz", "bigger": "ˈbɪɡə", "training": "ˈtreɪnɪŋ", "human": "ˈhjuːmən", "cliff-hanger": "ˈklɪfhæŋə", "whether": "ˈweðə", "rule": "ˈruːl", "print": "ˈprɪnt", "means": "ˈmiːnz", "give": "ˈɡɪv", "that's": "ðæts", "matter": "ˈmætə", "find": "ˈfaɪnd", "breaking": "ˈbreɪkɪŋ", "itself": "ɪˈtself", "director": "daɪˈrektə", "follows": "ˈfɒləʊz", "series": "ˈsiərɪz", "really": "ˈriəlɪ", "blame": "ˈbleɪm", "tell": "ˈtel", "narrative": "ˈnærətɪv", "jobs": "ˈdʒɒbz", "clear": "ˈkliə", "makes": "ˈmeɪks", "young": "ˈjʌŋ", "women's": "ˈwɪmɪnz", "for": "fə", "who": "huː", "finger": "ˈfɪŋɡə", "will": "wəl", "students": "ˈstjuːdənts", "hear": "ˈhiə", "tech": "ˈtek", "connect": "kəˈnekt", "separates": "ˈsepəreɪts", "textbook": "ˈtekstbʊk", "role": "ˈrəʊl", "names": "ˈneɪmz", "features": "ˈfiːtʃəz", "place": "ˈpleɪs", "days": "ˈdeɪz", "engineers": "ˌendʒɪˈnɪəz", "contracts": "ˈkɒntrækts", "quality": "ˈkwɒlɪtɪ", "get": "ˈɡet", "later": "ˈleɪtə", "sf": "eˈsef", "see": "ˈsiː", "result": "rɪˈzʌlt", "uniqueness": "juːniːˈknes", "perfect": "ˈpɜːfekt", "indeed": "ɪˈndiːd", "odyssey": "ˈɒdɪsɪ", "large": "ˈlɑːdʒ", "appears": "əˈpiəz", "hold": "ˈhəʊld", "notepad": "ˈnəʊtpæd", "before": "bɪˈfɔː", "whole": "ˈhəʊl", "office": "ˈɒfɪs", "producer": "prəˈdjuːsə", "the": "ðə", "home": "ˈhəʊm", "moves": "ˈmuːvz", "only": "ˈəʊnlɪ", "relatives": "ˈrelətɪvz", "may": "meɪ", "comic": "ˈkɒmɪk", "recording": "rɪˈkɔːdɪŋ", "best": "ˈbest", "films": "ˈfɪlmz", "mean": "ˈmiːn", "whenever": "weˈnevə", "written": "ˈrɪtən", "problem": "ˈprɒbləm", "patterns": "ˈpætənz", "companies": "ˈkʌmpənɪz", "sell": "ˈsel", "streaming": "ˈstriːmɪŋ", "meet": "ˈmiːt", "puts": "ˈpʊts", "fiction": "ˈfɪkʃən", "argue": "ˈɑːɡjuː", "read": "ˈriːd", "last": "ˈlɑːst", "longer": "ˈlɒŋɡə", "market": "ˈmɑːkɪt", "live": "laɪv", "radio's": "ˈreɪdɪəʊz", "often": "ˈɒfən", "people's": "ˈpiːpəlz", "analysis": "əˈnæləsɪs", "any": "ˈeni", "product": "ˈprɒdʌkt", "always": "ˈɔːlweɪz", "once": "ˈwʌns", "exciting": "ɪˈksaɪtɪŋ", "first": "ˈfɜːst", "not": "nɒt", "many": "ˈmenɪ", "combine": "kəˈmbaɪn", "edited": "ˈedɪtɪd", "my": "maɪ", "also": "ˈɔːlsəʊ", "broadcasters": "ˈbrɔːdkɑːstəz", "his": "hɪz", "editor": "ˈedɪtə", "make": "ˈmeɪk", "dramatic": "drəˈmætɪk", "professionals": "prəˈfeʃənəlz", "speed": "ˈspiːd", "regulator": "ˈreɡjuleɪtə(r)", "must": "mʌst", "lies": "ˈlaɪz", "flat": "ˈflæt", "respect": "rɪˈspekt", "book": "ˈbʊk", "imaginary": "ɪˈmædʒɪnəri", "religions": "rɪˈlɪdʒənz", "local": "ˈləʊkəl", "steadily": "ˈstedɪlɪ", "sure": "ˈʃɔː", "pushed": "ˈpʊʃt", "short": "ˈʃɔːt", "through": "ˈθruː", "better": "ˈbetə", "touch": "ˈtʌtʃ", "recorded": "rɪˈkɔːdɪd", "celebrities": "səˈlebrəti", "instead": "ɪˈnsted", "die": "ˈdaɪ", "build": "ˈbɪld", "a": "ə", "truth": "ˈtruːθ", "same": "ˈseɪm", "saved": "ˈseɪvd", "if": "ɪf", "machines": "məˈʃiːnz", "producers": "prəˈdjuːsəz", "customers": "ˈkʌstəməz", "cooking": "ˈkʊkɪŋ", "proper": "ˈprɒpə", "arranged": "əˈreɪndʒd", "she": "ʃiː", "swipe": "swaɪp", "current": "ˈkʌrənt", "news": "ˈnjuːz", "wonderful": "ˈwʌndəfəl", "doomed": "ˈduːmd", "your": "jə", "sketch": "ˈsketʃ", "there": "ðə", "subject": "ˈsʌbdʒekt", "dailies": "ˈdeɪlɪz", "schools": "ˈskuːlz", "little": "ˈlɪtəl", "morning": "ˈmɔːnɪŋ", "actors": "ˈæktəz", "factual": "ˈfæktʃuːəl", "tip": "ˈtɪp", "sequential": "sɪˈkwenʃl", "watch": "ˈwɒtʃ", "subtitle": "ˈsʌbtaɪtəl", "advance": "əˈdvæns", "to": "tə", "favourite": "ˈfeɪvrɪt", "follow": "ˈfɒləʊ", "hal": "ˈhæl", "what": "wɒt", "service": "ˈsɜːvɪs", "real-time": "ˈriəltaɪm", "come": "ˈkʌm", "hand": "ˈhænd", "message": "ˈmesɪdʒ", "topic": "ˈtɒpɪk", "others": "ˈʌðəz", "media": "ˈmiːdiə", "casualization": "ˌkæʒuəlaɪˈzeɪʃn", "reporting": "rɪˈpɔːtɪŋ", "past": "ˈpɑːst", "walk": "ˈwɔːk", "videos": "ˈvɪdɪəʊz", "became": "bɪˈkeɪm", "advertiser": "ˈædvətaɪzə", "stay": "ˈsteɪ", "simple": "ˈsɪmpəl", "you": "juː", "characters": "ˈkærɪktəz", "but": "bət", "three": "ˈθriː", "second": "ˈsekənd", "some": "səm", "turn": "ˈtɜːn", "code": "kəʊd", "fit": "ˈfɪt", "imagined": "ɪˈmædʒɪnd", "attention": "əˈtenʃən", "care": "ˈkeə", "advertisement": "əˈdvɜːtɪsmənt", "uses": "ˈjuːsɪz", "writers": "ˈraɪtəz", "politics": "ˈpɒlətɪks", "definition": "defɪˈnɪʃən", "episode": "ˈepɪsəʊd", "community": "kəˈmjuːnɪtɪ", "inevitable": "ɪˈnevɪtəbəl", "from": "frəm", "ways": "ˈweɪz", "keep": "ˈkiːp", "rules": "ˈruːlz", "kinds": "ˈkaɪndz", "point": "ˈpɔɪnt", "big": "ˈbɪɡ", "never": "ˈnevə", "train": "ˈtreɪn", "function": "ˈfʌŋkʃən", "neat": "ˈniːt", "hide": "ˈhaɪd", "safe": "ˈseɪf", "listeners": "ˈlɪsənəz", "did": "dɪd", "day": "ˈdeɪ", "places": "ˈpleɪsɪz", "strips": "ˈstrɪps", "experience": "ɪˈkspiərɪəns", "pay": "ˈpeɪ", "so": "səʊ", "people": "ˈpiːpəl", "her": "hə", "was": "wəz", "supplemented": "ˈsʌplɪməntɪd", "them": "ðəm", "age": "ˈeɪdʒ", "name": "ˈneɪm", "screen": "ˈskriːn", "inspired": "ɪˈnspaɪəd", "becomes": "bɪˈkʌmz", "two": "ˈtuː", "g": "ˈdʒiː", "these": "ðiːz", "leave": "ˈliːv", "then": "ðən", "loss": "ˈlɒs", "that": "ðət", "shop": "ˈʃɒp", "lied": "ˈlaɪd", "begin": "bɪˈɡɪn", "article's": "ˈɑːtɪkəlz", "spend": "ˈspend", "as": "əz", "advertising": "ˈædvətaɪzɪŋ", "wish": "ˈwɪʃ", "can": "kən", "content": "ˈkɒntent", "playwright": "ˈpleɪraɪt", "movement": "ˈmuːvmənt", "which": "wɪtʃ", "voice": "ˈvɔɪs", "their": "ðeə", "corroding": "kəˈrəʊdɪŋ", "script": "skrɪpt", "long": "ˈlɒŋ", "far": "ˈfɑː", "inside": "ɪˈnsaɪd", "deregulation": "dɪˌreɡjʊˈleɪʃn", "perception": "pəˈsepʃən", "over": "əʊˈvə", "hungry": "ˈhʌŋɡrɪ", "library": "ˈlaɪbrəri", "such": "ˈsʌtʃ", "allowed": "əˈlaʊd", "sympathetic": "ˌsɪmpəˈθetɪk", "produce": "prəˈdjuːs", "way": "ˈweɪ", "everyone": "ˈevrɪwɒn", "hard": "ˈhɑːd", "crash": "ˈkræʃ", "losing": "ˈluːzɪŋ", "use": "ˈjuːs", "room": "ˈruːm", "building": "ˈbɪldɪŋ", "minutes": "ˈmɪnɪts", "comment": "ˈkɒment", "chance": "ˈtʃɑːns", "contract": "ˈkɒntrækt", "years": "ˈjiəz", "fake": "ˈfeɪk", "say": "ˈseɪ", "shops": "ˈʃɒps", "take": "ˈteɪk", "search": "ˈsɜːtʃ", "like": "ˈlaɪk", "time": "ˈtaɪm", "doctor": "ˈdɒktə", "practical": "ˈpræktɪkəl", "slow": "ˈsləʊ", "much": "ˈmʌtʃ", "differently": "ˈdɪfrəntlɪ", "writer": "ˈraɪtə", "medium": "ˈmiːdiəm", "mind": "ˈmaɪnd", "stop": "ˈstɒp", "buyers": "ˈbaɪəz", "please": "ˈpliːz", "imagines": "ɪˈmædʒɪnz", "could": "kəd", "believe": "bɪˈliːv", "star": "ˈstɑː", "warning": "ˈwɔːnɪŋ", "comes": "ˈkʌmz", "know": "ˈnəʊ", "works": "ˈwɜːks", "dialogue": "ˈdaɪəlɒɡ", "knew": "ˈnjuː", "siri": "ˈsiərɪ", "society": "səˈsaɪətɪ", "thinking": "ˈθɪŋkɪŋ", "inspiration": "ˌɪnspəˈreɪʃn", "us": "əs", "worrying": "ˈwʌrɪɪŋ", "an": "ən", "children": "ˈtʃɪldrən", "public": "ˈpʌblɪk", "call": "ˈkɔːl", "ask": "ˈɑːsk", "still": "ˈstɪl", "matters": "ˈmætəz", "treasure": "ˈtreʒə", "screenplay": "ˈskriːnpleɪ", "blamed": "ˈbleɪmd", "device": "dɪˈvaɪs", "film": "ˈfɪlm", "why": "waɪ", "about": "əˈbaʊt", "powerful": "ˈpaʊəfəl", "luck": "ˈlʌk", "hires": "ˈhaɪəz", "weeks": "ˈwiːks", "industry": "ˈɪndʌstrɪ", "concentrating": "ˈkɒnsəntreɪtɪŋ", "example": "ɪɡˈzɑːmpl", "wells": "ˈwelz", "funny": "ˈfʌnɪ", "thoughts": "ˈθɔːts", "no": "ˈnəʊ", "perhaps": "pəˈhæps", "apps": "ˈæps", "fresh": "ˈfreʃ", "serious": "ˈsiərɪəs", "opinions": "əˈpɪniənz", "met": "ˈmet", "unless": "ʌˈnles", "sports": "ˈspɔːts", "concrete": "ˈkɒŋkriːt", "today": "təˈdeɪ", "fighting": "ˈfaɪtɪŋ", "right": "ˈraɪt", "glasses": "ˈɡlɑːsɪz", "thank": "ˈθæŋk", "job": "ˈdʒɒb", "with": "wɪð", "pages": "ˈpeɪdʒɪz", "snow": "ˈsnəʊ", "compare": "kəˈmpeə", "great": "ˈɡreɪt", "writing": "ˈraɪtɪŋ", "piece": "ˈpiːs", "general": "ˈdʒenərəl", "after": "ˈɑːftə", "publications": "pʌblɪˈkeɪʃənz", "old-fashioned": "ˈəʊldfæʃənd", "usually": "ˈjuːʒuːəlɪ", "warns": "ˈwɔːnz", "pressure": "ˈpreʃə", "famous": "ˈfeɪməs", "working": "ˈwɜːkɪŋ", "loses": "ˈluːzɪz", "advisers": "əˈdvaɪzəz", "real": "ˈriəl", "look": "ˈlʊk", "culture": "ˈkʌltʃə(r)", "private": "ˈpraɪvət", "report": "rɪˈpɔːt", "part": "ˈpɑːt", "brave": "ˈbreɪv", "responsibility": "rɪspɒnsəˈbɪlɪtɪ", "change": "ˈtʃeɪndʒ", "carries": "ˈkærɪz", "reasons": "ˈriːzənz", "compete": "kəˈmpiːt", "show": "ˈʃəʊ", "exactly": "ɪˈɡzæktlɪ", "special": "ˈspeʃəl", "car": "ˈkɑː", "sells": "ˈselz", "on": "ɒn", "stage": "ˈsteɪdʒ", "more": "ˈmɔː", "scripts": "ˈskrɪpts", "anchors": "ˈæŋkəz", "built": "ˈbɪlt", "whose": "huːz", "hired": "ˈhaɪəd", "constant": "ˈkɒnstənt", "echo": "ˈekəʊ", "reaches": "ˈriːtʃɪz", "production": "prəˈdʌkʃən", "untrained": "ʌˈntreɪnd", "help": "ˈhelp", "up": "ˈʌp", "ourselves": "aʊəˈselvz", "wear": "ˈweə", "system": "ˈsɪstəm", "shapes": "ˈʃeɪps", "ending": "ˈendɪŋ", "close": "ˈkləʊs", "passion": "ˈpæʃn", "nothing": "ˈnʌθɪŋ", "editing": "ˈedɪtɪŋ", "mexican": "ˈmeksɪkən", "old": "ˈəʊld", "formats": "ˈfɔːmæts", "he": "hiː", "idea": "aɪˈdiə", "file": "ˈfaɪl", "rise": "ˈraɪz", "link": "ˈlɪŋk", "ratios": "ˈreɪʃɪəʊz", "waiting": "ˈweɪtɪŋ", "box": "ˈbɒks", "answer": "ˈɑːnsə", "able": "ˈeɪbəl", "in": "ɪn", "longevity": "lɒˈndʒevɪtɪ", "love": "ˈlʌv", "honest": "ˈɒnɪst", "points": "ˈpɔɪnts", "cast": "ˈkɑːst", "interruptive": "ˌɪntəˈrʌptɪv", "or": "ə", "become": "bɪˈkʌm", "want": "ˈwɒnt", "everything": "ˈevrɪθɪŋ", "digital": "ˈdɪdʒɪtəl", "fact": "ˈfækt", "fails": "ˈfeɪlz", "trades": "ˈtreɪdz", "painful": "ˈpeɪnfəl", "let": "ˈlet", "short-term": "ˈʃɔːttɜːm", "gives": "ˈɡɪvz", "made": "ˈmeɪd", "describes": "dɪˈskraɪbz", "let's": "lets", "delay": "dɪˈleɪ", "cities": "ˈsɪtɪz", "fakery": "ˈfeɪkəri", "it": "ɪt", "occur": "əˈkɜː", "warmer": "ˈwɔːmə", "ethics": "ˈeθɪks", "user": "ˈjuːzə(r)", "marked": "ˈmɑːkt", "both": "bəʊθ", "something": "ˈsʌmθɪŋ", "needs": "ˈniːdz", "head": "ˈhed", "shows": "ˈʃəʊz", "phone": "ˈfəʊn", "learn": "ˈlɜːn", "work": "ˈwɜːk", "waited": "ˈweɪtɪd", "cheap": "ˈtʃiːp", "printed": "ˈprɪntɪd", "senses": "ˈsensɪz", "machine": "məˈʃiːn", "carried": "ˈkærɪd", "themselves": "ðeˈmselvz", "diary": "ˈdaɪərɪ", "outlast": "ˌaʊtˈlɑːst", "ones": "wɒnz", "almost": "ˈɔːlməʊst", "sound": "ˈsaʊnd", "popular": "ˈpɒpjʊlə", "ratings": "ˈreɪtɪŋz", "words": "ˈwɜːdz", "arrives": "əˈraɪvz", "self-promotion": "ˈselfprəməʊʃən", "even": "ˈiːvən", "principle": "ˈprɪnsɪpəl", "lot": "ˈlɒt", "arc": "ˈɑːk", "specialization": "ˌspeʃəlaɪˈzeɪʃn", "converge": "kəˈnvɜːdʒ", "question": "ˈkwestʃən", "too": "ˈtuː", "video": "ˈvɪdɪəʊ", "focus": "ˈfəʊkəs", "listener": "ˈlɪsənə", "myths": "ˈmɪθs", "reading": "ˈriːdɪŋ", "integrity": "ɪˈnteɡrɪtɪ", "complain": "kəˈmpleɪn", "examples": "ɪˈɡzɑːmpəlz", "television": "ˈtelɪvɪʒən", "table": "ˈteɪbəl", "said": "ˈsed", "bring": "ˈbrɪŋ", "technology": "teˈknɒlədʒɪ", "at": "ət", "patients": "ˈpeɪʃənts", "those": "ðəʊz", "feel": "ˈfiːl", "we": "wiː", "theme": "ˈθiːm", "virtual": "ˈvɜːtʃuəl", "level": "ˈlevəl", "ideas": "aɪˈdiəz", "programme": "ˈprəʊɡræm", "traditional": "trəˈdɪʃənəl", "beats": "ˈbiːts", "watchdog": "ˈwɒtdɒɡ", "future": "ˈfjuːtʃə", "happens": "ˈhæpənz", "wait": "ˈweɪt", "global": "ˈɡləʊbəl", "depends": "dɪˈpendz", "one": "wɒn", "reality": "rɪˈælɪtɪ", "seconds": "ˈsekəndz", "street": "ˈstriːt", "running": "ˈrʌnɪŋ", "side": "ˈsaɪd", "amazon": "ˈæməzən", "assistant": "əˈsɪstənt", "does": "dəz", "village": "ˈvɪlɪdʒ", "remember": "rɪˈmembə", "thematic": "θiˈmætɪk", "sense": "ˈsens", "burglar": "ˈbɜːɡlə(r)", "think": "ˈθɪŋk", "fm": "eˈfem", "station": "ˈsteɪʃən", "between": "bɪˈtwiːn", "podcast": "ˈpɒdkɑːst", "conflict": "ˈkɒnflɪkt", "gets": "ˈɡets", "would": "wəd", "has": "həz", "and": "ənd", "city": "ˈsɪtɪ", "very": "ˈverɪ", "click": "ˈklɪk", "listen": "ˈlɪsən", "gap": "ˈɡæp", "back": "ˈbæk", "jeopardy": "ˈdʒepədi", "juicy": "ˈdʒuːsɪ", "compares": "kəˈmpeəz", "broadcast": "ˈbrɔːdkɑːst", "without": "wɪˈðaʊt", "because": "bɪˈkɒz", "open": "ˈəʊpən", "go": "ˈɡəʊ", "ordinary": "ˈɔːdɪnərɪ", "being": "ˈbiːɪŋ", "share": "ˈʃeə", "decide": "dɪˈsaɪd", "distract": "dɪˈstrækt", "business": "ˈbɪznəs", "world": "ˈwɜːld", "facts": "ˈfækts", "space": "ˈspeɪs", "advertisers": "ədˈvaɪzəz", "quote": "ˈkwəʊt", "quickly": "ˈkwɪklɪ", "travel": "ˈtrævəl", "into": "ˈɪntə", "sleeps": "ˈsliːps", "twice": "ˈtwaɪs", "viewer": "ˈvjuːə", "story": "ˈstɔːrɪ", "death": "ˈdeθ", "dull": "ˈdʌl", "when": "wen", "reconstruction": "ˌriːkənˈstrʌkʃn", "yes": "ˈjes", "thing": "ˈθɪŋ", "successful": "səˈksesfəl", "drugs": "ˈdrʌɡz", "enough": "ɪˈnʌf", "notice": "ˈnəʊtɪs", "trust": "ˈtrʌst", "create": "kriˈːeɪt", "science": "ˈsaɪəns", "down": "ˈdaʊn", "keeps": "ˈkiːps", "computer": "kəˈmpjuːtə", "money": "ˈmʌnɪ", "balance": "ˈbæləns", "records": "ˈrekɔːdz", "law": "ˈlɔː", "cannot": "ˈkænɒt", "together": "təˈɡeðə", "products": "ˈprɒdʌkts", "audience": "ˈɔːdiəns", "another": "əˈnʌðə", "own": "ˈəʊn", "third": "ˈθɜːd", "tenth": "ˈtenθ", "honesty": "ˈɒnɪstɪ", "thought": "ˈθɔːt", "jules": "ˈdʒuːlz", "our": "ˈaʊə", "daily": "ˈdeɪlɪ", "t": "ˈtiː", "decades": "ˈdekeɪdz", "decides": "dɪˈsaɪdz", "interesting": "ˈɪntrestɪŋ", "willing": "ˈwɪlɪŋ", "me": "miː", "aside": "əˈsaɪd", "free": "ˈfriː", "began": "bɪˈɡæn", "unit": "ˈjuːnɪt", "now": "ˈnaʊ", "need": "ˈniːd", "radio": "ˈreɪdɪəʊ", "verne": "ˈvɜːn", "scroll": "skrəʊl", "this": "ðɪs", "asked": "ˈɑːskt", "small": "ˈsmɔːl", "camera": "ˈkæmrə", "pick": "ˈpɪk", "participatory": "pɑːˈtɪsɪpeɪtəri", "playlist": "ˈpleɪlɪst", "listening": "ˈlɪsənɪŋ", "town": "ˈtaʊn", "solution": "səˈluːʃən", "paper": "ˈpeɪpə", "write": "ˈraɪt", "stereotype": "ˈsteriətaɪp", "of": "əv", "thread": "ˈθred", "warnings": "ˈwɔːnɪŋz", "lives": "ˈlaɪvz", "sponsors": "ˈspɒnsəz", "viewers": "ˈvjuːəz", "similar": "ˈsɪmɪlə", "few": "ˈfjuː", "is": "ɪz", "be": "biː", "glamorous": "ˈɡlæmərəs", "minute": "ˈmɪnɪt", "talk": "ˈtɔːk", "s": "ˈes", "tv": "tiˈːviː", "formal": "ˈfɔːməl", "article": "ˈɑːtɪkl", "they": "ðeɪ", "audio": "ˈɔːdɪəʊ", "information": "ɪnfəˈmeɪʃən", "surveillance": "sɜːˈveɪləns", "trek": "ˈtrek", "h": "ˈeɪtʃ", "questions": "ˈkwestʃənz", "advice": "əˈdvaɪs", "staff": "ˈstɑːf", "harder": "ˈhɑːdə", "do": "duː", "science-fiction": "ˈsaɪənsfɪkʃən", "convergence": "kəˈnvɜːdʒəns", "than": "ðən", "reason": "ˈriːzən", "where": "weə", "newspaper": "ˈnjuːzpeɪpə", "independent": "ɪndɪˈpendənt", "fooled": "ˈfuːld", "changing": "ˈtʃeɪndʒɪŋ", "stories": "ˈstɔːrɪz", "enters": "ˈentəz", "by": "baɪ", "group": "ˈɡruːp", "how": "haʊ", "changes": "ˈtʃeɪndʒɪz", "opinion": "əˈpɪniən", "clearly": "ˈkliəlɪ", "effect": "ɪˈfekt", "programmes": "ˈprəʊɡræmz", "internet": "ˈɪntənet", "searchable": "ˈsɜːtʃəbl", "family": "ˈfæmɪlɪ", "should": "ʃəd", "newspapers": "ˈnjuːzpeɪpəz", "came": "ˈkeɪm", "early": "ˈɜːlɪ", "coming": "ˈkʌmɪŋ", "according": "əˈkɔːdɪŋ", "judge": "dʒʌdʒ", "docu-soap": "ˈdɒkjuː səʊp", "strength": "ˈstreŋθ", "readers": "ˈriːdəz", "studio": "ˈstjuːdɪəʊ", "agent": "ˈeɪdʒənt", "coco": "ˈkəʊkəʊ", "friendly": "ˈfrendlɪ", "seeing": "ˈsiːɪŋ", "form": "ˈfɔːm", "meat": "ˈmiːt", "nationalities": "næʃəˈnælɪtɪz", "every": "ˈevri", "life": "ˈlaɪf", "resistance": "rɪˈsɪstəns", "structure": "ˈstrʌktʃə", "new": "ˈnjuː", "receive": "rɪˈsiːv", "picture": "ˈpɪktʃə", "shape": "ˈʃeɪp", "top": "ˈtɒp", "privacy": "ˈprɪvəsi", "true": "ˈtruː", "are": "ə", "parts": "ˈpɑːts", "neighbours": "ˈneɪbəz", "i": "aɪ", "mcluhan": "məˈkluːhæn", "blur": "ˈblɜː", "different": "ˈdɪfrənt", "embrace": "ɪmˈbreɪs", "next": "ˈnekst", "door": "ˈdɔː", "linear": "ˈlɪniə(r)"}, "A docu-soap puts a camera in a family and then adds a conflict and a neat ending; a true story series hires actors; some talk shows even stage a phone call. And the audience is asked to believe something arranged in advance.": "ə ˈdɒkjuː səʊp ˈpʊts ə ˈkæmrə ɪn ə ˈfæmɪlɪ ənd ðən ˈædz ə ˈkɒnflɪkt ənd ə ˈniːt ˈendɪŋ ə ˈtruː ˈstɔːrɪ ˈsiərɪz ˈhaɪəz ˈæktəz səm ˈtɔːk ˈʃəʊz ˈiːvən ˈsteɪdʒ ə ˈfəʊn ˈkɔːl ənd ðə ˈɔːdiəns ɪz ˈɑːskt tə bɪˈliːv ˈsʌmθɪŋ əˈreɪndʒd ɪn əˈdvæns", "And notice the link with television: TV and film share the same audience, but the script comes first and the studio rules come second.": "ənd ˈnəʊtɪs ðə ˈlɪŋk wɪð ˈtelɪvɪʒən tiˈːviː ənd ˈfɪlm ˈʃeə ðə ˈseɪm ˈɔːdiəns bət ðə skrɪpt ˈkʌmz ˈfɜːst ənd ðə ˈstjuːdɪəʊ ˈruːlz ˈkʌm ˈsekənd", "And notice the link with the film unit: television and film share the same audience, but the script and the rules are two different stories.": "ənd ˈnəʊtɪs ðə ˈlɪŋk wɪð ðə ˈfɪlm ˈjuːnɪt ˈtelɪvɪʒən ənd ˈfɪlm ˈʃeə ðə ˈseɪm ˈɔːdiəns bət ðə skrɪpt ənd ðə ˈruːlz ə ˈtuː ˈdɪfrənt ˈstɔːrɪz", "And notice the link with the first topic: a paper is also a medium, so its form shapes the way people read, exactly like print and television did.": "ənd ˈnəʊtɪs ðə ˈlɪŋk wɪð ðə ˈfɜːst ˈtɒpɪk ə ˈpeɪpə ɪz ˈɔːlsəʊ ə ˈmiːdiəm səʊ ɪts ˈfɔːm ˈʃeɪps ðə ˈweɪ ˈpiːpəl ˈriːd ɪˈɡzæktlɪ ˈlaɪk ˈprɪnt ənd ˈtelɪvɪʒən dɪd", "And notice the link with the first topic: the phone in your hand is a medium, and science fiction is one of the places where new media get their shape.": "ənd ˈnəʊtɪs ðə ˈlɪŋk wɪð ðə ˈfɜːst ˈtɒpɪk ðə ˈfəʊn ɪn jə ˈhænd ɪz ə ˈmiːdiəm ənd ˈsaɪəns ˈfɪkʃən ɪz wɒn əv ðə ˈpleɪsɪz weə ˈnjuː ˈmiːdiə ˈɡet ðeə ˈʃeɪp", "And notice the link with the newspaper: a radio station, like a paper, has to hold its group of listeners with daily features.": "ənd ˈnəʊtɪs ðə ˈlɪŋk wɪð ðə ˈnjuːzpeɪpə ə ˈreɪdɪəʊ ˈsteɪʃən ˈlaɪk ə ˈpeɪpə həz tə ˈhəʊld ɪts ˈɡruːp əv ˈlɪsənəz wɪð ˈdeɪlɪ ˈfiːtʃəz", "And notice the link with the next topic: a newspaper is also a medium, so its daily features work on readers in exactly the same way.": "ənd ˈnəʊtɪs ðə ˈlɪŋk wɪð ðə ˈnekst ˈtɒpɪk ə ˈnjuːzpeɪpə ɪz ˈɔːlsəʊ ə ˈmiːdiəm səʊ ɪts ˈdeɪlɪ ˈfiːtʃəz ˈwɜːk ɒn ˈriːdəz ɪn ɪˈɡzæktlɪ ðə ˈseɪm ˈweɪ", "And that is why that is why a good science-fiction story is often the first sketch of a product.": "ənd ðət ɪz waɪ ðət ɪz waɪ ə ˈɡʊd ˈsaɪənsfɪkʃən ˈstɔːrɪ ɪz ˈɒfən ðə ˈfɜːst ˈsketʃ əv ə ˈprɒdʌkt", "And that is why that is why a paper sells stories about your own street instead of only distant politics.": "ənd ðət ɪz waɪ ðət ɪz waɪ ə ˈpeɪpə ˈselz ˈstɔːrɪz əˈbaʊt jə ˈəʊn ˈstriːt ɪˈnsted əv ˈəʊnlɪ ˈdɪstənt ˈpɒlətɪks", "And that is why that is why a true story still beats a perfect special effect at the box office.": "ənd ðət ɪz waɪ ðət ɪz waɪ ə ˈtruː ˈstɔːrɪ ˈstɪl ˈbiːts ə ˈpɜːfekt ˈspeʃəl ɪˈfekt ət ðə ˈbɒks ˈɒfɪs", "And that is why that is why people listen to a live voice in the car instead of a saved playlist.": "ənd ðət ɪz waɪ ðət ɪz waɪ ˈpiːpəl ˈlɪsən tə ə laɪv ˈvɔɪs ɪn ðə ˈkɑː ɪˈnsted əv ə ˈseɪvd ˈpleɪlɪst", "And that is why that is why the phone in your hand is more powerful than the newspaper on the table.": "ənd ðət ɪz waɪ ðət ɪz waɪ ðə ˈfəʊn ɪn jə ˈhænd ɪz ˈmɔː ˈpaʊəfəl ðən ðə ˈnjuːzpeɪpə ɒn ðə ˈteɪbəl", "And that is why that is why viewers still trust the programmes that do not need a fake cliff-hanger.": "ənd ðət ɪz waɪ ðət ɪz waɪ ˈvjuːəz ˈstɪl ˈtrʌst ðə ˈprəʊɡræmz ðət duː nɒt ˈniːd ə ˈfeɪk ˈklɪfhæŋə", "And the live voice is still the real treasure of radio: no recording, no streaming, no delay, a real broadcast from almost any place. The audience of a radio show is a group of people listening together, not a file.": "ənd ðə laɪv ˈvɔɪs ɪz ˈstɪl ðə ˈriəl ˈtreʒə əv ˈreɪdɪəʊ ˈnəʊ rɪˈkɔːdɪŋ ˈnəʊ ˈstriːmɪŋ ˈnəʊ dɪˈleɪ ə ˈriəl ˈbrɔːdkɑːst frəm ˈɔːlməʊst ˈeni ˈpleɪs ðə ˈɔːdiəns əv ə ˈreɪdɪəʊ ˈʃəʊ ɪz ə ˈɡruːp əv ˈpiːpəl ˈlɪsənɪŋ təˈɡeðə nɒt ə ˈfaɪl", "And the advertisers know exactly that. When a paper gives a family a piece of good local news for free, that family will look at the advertisement of the shop next to it. That is the real contract between the paper, the reader and the advertiser, and it works both ways.": "ənd ðə ədˈvaɪzəz ˈnəʊ ɪˈɡzæktlɪ ðət wen ə ˈpeɪpə ˈɡɪvz ə ˈfæmɪlɪ ə ˈpiːs əv ˈɡʊd ˈləʊkəl ˈnjuːz fə ˈfriː ðət ˈfæmɪlɪ wəl ˈlʊk ət ðə əˈdvɜːtɪsmənt əv ðə ˈʃɒp ˈnekst tə ɪt ðət ɪz ðə ˈriəl ˈkɒntrækt bɪˈtwiːn ðə ˈpeɪpə ðə ˈriːdə ənd ðə ˈædvətaɪzə ənd ɪt ˈwɜːks bəʊθ ˈweɪz", "And this is not only about the past. Every time you pick up your phone, you also pick up a new way of thinking: short videos train you to judge a story by its first three seconds, and many young people no longer wait for the whole picture before they decide to stay or to go.": "ənd ðɪs ɪz nɒt ˈəʊnlɪ əˈbaʊt ðə ˈpɑːst ˈevri ˈtaɪm juː ˈpɪk ˈʌp jə ˈfəʊn juː ˈɔːlsəʊ ˈpɪk ˈʌp ə ˈnjuː ˈweɪ əv ˈθɪŋkɪŋ ˈʃɔːt ˈvɪdɪəʊz ˈtreɪn juː tə dʒʌdʒ ə ˈstɔːrɪ baɪ ɪts ˈfɜːst ˈθriː ˈsekəndz ənd ˈmenɪ ˈjʌŋ ˈpiːpəl ˈnəʊ ˈlɒŋɡə ˈweɪt fə ðə ˈhəʊl ˈpɪktʃə bɪˈfɔː ðeɪ dɪˈsaɪd tə ˈsteɪ ə tə ˈɡəʊ", "And what about the agent? I would tell a young writer to spend those weeks writing instead of waiting for a door to open. The first script is never the one that gets you in; the tenth one, the one you can no longer stop writing, is the one that people remember.": "ənd wɒt əˈbaʊt ðə ˈeɪdʒənt aɪ wəd ˈtel ə ˈjʌŋ ˈraɪtə tə ˈspend ðəʊz ˈwiːks ˈraɪtɪŋ ɪˈnsted əv ˈweɪtɪŋ fə ə ˈdɔː tə ˈəʊpən ðə ˈfɜːst skrɪpt ɪz ˈnevə ðə wɒn ðət ˈɡets juː ɪn ðə ˈtenθ wɒn ðə wɒn juː kən ˈnəʊ ˈlɒŋɡə ˈstɒp ˈraɪtɪŋ ɪz ðə wɒn ðət ˈpiːpəl rɪˈmembə", "And what do you think?": "ənd wɒt duː juː ˈθɪŋk", "But science fiction also does something that no report can do: it makes us argue about the result before it arrives. If a new machine can read our thoughts, who should be allowed to know? The writers ask these questions years early, and that is exactly why companies keep them in the room.": "bət ˈsaɪəns ˈfɪkʃən ˈɔːlsəʊ dəz ˈsʌmθɪŋ ðət ˈnəʊ rɪˈpɔːt kən duː ɪt ˈmeɪks əs ˈɑːɡjuː əˈbaʊt ðə rɪˈzʌlt bɪˈfɔː ɪt əˈraɪvz ɪf ə ˈnjuː məˈʃiːn kən ˈriːd ˈaʊə ˈθɔːts huː ʃəd biː əˈlaʊd tə ˈnəʊ ðə ˈraɪtəz ˈɑːsk ðiːz ˈkwestʃənz ˈjiəz ˈɜːlɪ ənd ðət ɪz ɪˈɡzæktlɪ waɪ ˈkʌmpənɪz ˈkiːp ðəm ɪn ðə ˈruːm", "Could you give an example?": "kəd juː ˈɡɪv ən ɪɡˈzɑːmpl", "Exactly. And that is the thread running through the whole book: media follows people's real needs, and the honest ones last longer.": "ɪˈɡzæktlɪ ənd ðət ɪz ðə ˈθred ˈrʌnɪŋ ˈθruː ðə ˈhəʊl ˈbʊk ˈmiːdiə ˈfɒləʊz ˈpiːpəlz ˈriəl ˈniːdz ənd ðə ˈɒnɪst wɒnz ˈlɑːst ˈlɒŋɡə", "In big cities there are perhaps twice as many local dailies as general newspapers, and they are supplemented by special publications for trades, religions and nationalities.": "ɪn ˈbɪɡ ˈsɪtɪz ðə ə pəˈhæps ˈtwaɪs əz ˈmenɪ ˈləʊkəl ˈdeɪlɪz əz ˈdʒenərəl ˈnjuːzpeɪpəz ənd ðeɪ ə ˈsʌplɪməntɪd baɪ ˈspeʃəl pʌblɪˈkeɪʃənz fə ˈtreɪdz rɪˈlɪdʒənz ənd næʃəˈnælɪtɪz", "In my opinion, media always follow what people really need.": "ɪn maɪ əˈpɪniən ˈmiːdiə ˈɔːlweɪz ˈfɒləʊ wɒt ˈpiːpəl ˈriəlɪ ˈniːd", "Let me give you one concrete example.": "ˈlet miː ˈɡɪv juː wɒn ˈkɒŋkriːt ɪɡˈzɑːmpl", "Let me quote the textbook: Concentrating on writing quality scripts will give you the best chance for longevity as a writer.": "ˈlet miː ˈkwəʊt ðə ˈtekstbʊk ˈkɒnsəntreɪtɪŋ ɒn ˈraɪtɪŋ ˈkwɒlɪtɪ ˈskrɪpts wəl ˈɡɪv juː ðə ˈbest ˈtʃɑːns fə lɒˈndʒevɪtɪ əz ə ˈraɪtə", "Let me quote the textbook: Honesty and integrity are nothing to do with age. The problem is the corroding culture from the buyers.": "ˈlet miː ˈkwəʊt ðə ˈtekstbʊk ˈɒnɪstɪ ənd ɪˈnteɡrɪtɪ ə ˈnʌθɪŋ tə duː wɪð ˈeɪdʒ ðə ˈprɒbləm ɪz ðə kəˈrəʊdɪŋ ˈkʌltʃə(r) frəm ðə ˈbaɪəz", "Let me quote the textbook: Science fiction is often a future report: a writer imagines a technology first, and years later engineers build something similar.": "ˈlet miː ˈkwəʊt ðə ˈtekstbʊk ˈsaɪəns ˈfɪkʃən ɪz ˈɒfən ə ˈfjuːtʃə rɪˈpɔːt ə ˈraɪtə ɪˈmædʒɪnz ə teˈknɒlədʒɪ ˈfɜːst ənd ˈjiəz ˈleɪtə ˌendʒɪˈnɪəz ˈbɪld ˈsʌmθɪŋ ˈsɪmɪlə", "Let me quote the textbook: The effects of technology do not occur at the level of opinions or concepts, but alter sense ratios or patterns of perception steadily and without resistance.": "ˈlet miː ˈkwəʊt ðə ˈtekstbʊk ðə ɪˈfekts əv teˈknɒlədʒɪ duː nɒt əˈkɜː ət ðə ˈlevəl əv əˈpɪniənz ə ˈkɒnsepts bət ˈɒltə ˈsens ˈreɪʃɪəʊz ə ˈpætənz əv pəˈsepʃən ˈstedɪlɪ ənd wɪˈðaʊt rɪˈsɪstəns", "Let me quote the textbook: There are newspapers, even in large cities, edited on the principle that the readers wish to read about themselves.": "ˈlet miː ˈkwəʊt ðə ˈtekstbʊk ðə ə ˈnjuːzpeɪpəz ˈiːvən ɪn ˈlɑːdʒ ˈsɪtɪz ˈedɪtɪd ɒn ðə ˈprɪnsɪpəl ðət ðə ˈriːdəz ˈwɪʃ tə ˈriːd əˈbaʊt ðeˈmselvz", "Let me quote the textbook: Unless traditional broadcasters learn how to open themselves to the inevitable convergence with new media and the Internet they are indeed doomed to a slow and painful death.": "ˈlet miː ˈkwəʊt ðə ˈtekstbʊk ʌˈnles trəˈdɪʃənəl ˈbrɔːdkɑːstəz ˈlɜːn haʊ tə ˈəʊpən ðeˈmselvz tə ðə ɪˈnevɪtəbəl kəˈnvɜːdʒəns wɪð ˈnjuː ˈmiːdiə ənd ðə ˈɪntənet ðeɪ ə ɪˈndiːd ˈduːmd tə ə ˈsləʊ ənd ˈpeɪnfəl ˈdeθ", "Let's begin with the SF question: how do tech companies get their inspiration from science fiction?": "lets bɪˈɡɪn wɪð ðə eˈsef ˈkwestʃən haʊ duː ˈtek ˈkʌmpənɪz ˈɡet ðeə ˌɪnspəˈreɪʃn frəm ˈsaɪəns ˈfɪkʃən", "Let's begin with the Unit 1 question: what does McLuhan mean by the medium is the message?": "lets bɪˈɡɪn wɪð ðə ˈjuːnɪt ˈkwestʃən wɒt dəz məˈkluːhæn ˈmiːn baɪ ðə ˈmiːdiəm ɪz ðə ˈmesɪdʒ", "Let's begin with the Unit 2 question: how do newspapers hold constant readers?": "lets bɪˈɡɪn wɪð ðə ˈjuːnɪt ˈkwestʃən haʊ duː ˈnjuːzpeɪpəz ˈhəʊld ˈkɒnstənt ˈriːdəz", "Let's begin with the Unit 4 question: how should traditional radio meet new media, and how are the article's ideas working today?": "lets bɪˈɡɪn wɪð ðə ˈjuːnɪt ˈkwestʃən haʊ ʃəd trəˈdɪʃənəl ˈreɪdɪəʊ ˈmiːt ˈnjuː ˈmiːdiə ənd haʊ ə ðə ˈɑːtɪkəlz aɪˈdiəz ˈwɜːkɪŋ təˈdeɪ", "Let's begin with the Unit 5 question: who should be blamed for the fakery in the TV industry, and how can professionals keep their ethics?": "lets bɪˈɡɪn wɪð ðə ˈjuːnɪt ˈkwestʃən huː ʃəd biː ˈbleɪmd fə ðə ˈfeɪkəri ɪn ðə tiˈːviː ˈɪndʌstrɪ ənd haʊ kən prəˈfeʃənəlz ˈkiːp ðeə ˈeθɪks", "Let's begin with the Unit 6 question: according to the article, what makes a successful playwright?": "lets bɪˈɡɪn wɪð ðə ˈjuːnɪt ˈkwestʃən əˈkɔːdɪŋ tə ðə ˈɑːtɪkl wɒt ˈmeɪks ə səˈksesfəl ˈpleɪraɪt", "Look at podcast apps such as 小宇宙, 喜马拉雅, 网易云音乐 and 荔枝 FM. Many shows are clearly local - a talk show about one city or one street - and ordinary people make their own audio programmes, so many famous anchors began that way.": "ˈlʊk ət ˈpɒdkɑːst ˈæps ˈsʌtʃ əz ənd eˈfem ˈmenɪ ˈʃəʊz ə ˈkliəlɪ ˈləʊkəl ə ˈtɔːk ˈʃəʊ əˈbaʊt wɒn ˈsɪtɪ ə wɒn ˈstriːt ənd ˈɔːdɪnərɪ ˈpiːpəl ˈmeɪk ðeə ˈəʊn ˈɔːdɪəʊ ˈprəʊɡræmz səʊ ˈmenɪ ˈfeɪməs ˈæŋkəz bɪˈɡæn ðət ˈweɪ", "One more thing - any tip for us students?": "wɒn ˈmɔː ˈθɪŋ ˈeni ˈtɪp fə əs ˈstjuːdənts", "Please go on.": "ˈpliːz ˈɡəʊ ɒn", "So the real solution is not only better rules on paper. It is a working culture where a young writer can say 「this does not feel true」 without losing his job, because a person who is willing to ask that question is exactly what the whole industry needs.": "səʊ ðə ˈriəl səˈluːʃən ɪz nɒt ˈəʊnlɪ ˈbetə ˈruːlz ɒn ˈpeɪpə ɪt ɪz ə ˈwɜːkɪŋ ˈkʌltʃə(r) weə ə ˈjʌŋ ˈraɪtə kən ˈseɪ ðɪs dəz nɒt ˈfiːl ˈtruː wɪˈðaʊt ˈluːzɪŋ hɪz ˈdʒɒb bɪˈkɒz ə ˈpɜːsən huː ɪz ˈwɪlɪŋ tə ˈɑːsk ðət ˈkwestʃən ɪz ɪˈɡzæktlɪ wɒt ðə ˈhəʊl ˈɪndʌstrɪ ˈniːdz", "So the short answer is: blame the industry culture, train people, keep the rules real, and ask three questions as a viewer.": "səʊ ðə ˈʃɔːt ˈɑːnsə ɪz ˈbleɪm ðə ˈɪndʌstrɪ ˈkʌltʃə(r) ˈtreɪn ˈpiːpəl ˈkiːp ðə ˈruːlz ˈriəl ənd ˈɑːsk ˈθriː ˈkwestʃənz əz ə ˈvjuːə", "So the short answer is: converge, focus on a clear theme, keep the live voice, and let the user produce the content.": "səʊ ðə ˈʃɔːt ˈɑːnsə ɪz kəˈnvɜːdʒ ˈfəʊkəs ɒn ə ˈkliə ˈθiːm ˈkiːp ðə laɪv ˈvɔɪs ənd ˈlet ðə ˈjuːzə(r) prəˈdjuːs ðə ˈkɒntent", "So the short answer is: newspapers hold their readers with daily features and a market, and the reader is really the product.": "səʊ ðə ˈʃɔːt ˈɑːnsə ɪz ˈnjuːzpeɪpəz ˈhəʊld ðeə ˈriːdəz wɪð ˈdeɪlɪ ˈfiːtʃəz ənd ə ˈmɑːkɪt ənd ðə ˈriːdə ɪz ˈriəlɪ ðə ˈprɒdʌkt", "So the short answer is: read the future report early, take the good ideas, and keep the warnings.": "səʊ ðə ˈʃɔːt ˈɑːnsə ɪz ˈriːd ðə ˈfjuːtʃə rɪˈpɔːt ˈɜːlɪ ˈteɪk ðə ˈɡʊd aɪˈdiəz ənd ˈkiːp ðə ˈwɔːnɪŋz", "So the short answer is: the medium is the message, because the form of a medium shapes how people receive information and think about it.": "səʊ ðə ˈʃɔːt ˈɑːnsə ɪz ðə ˈmiːdiəm ɪz ðə ˈmesɪdʒ bɪˈkɒz ðə ˈfɔːm əv ə ˈmiːdiəm ˈʃeɪps haʊ ˈpiːpəl rɪˈsiːv ɪnfəˈmeɪʃən ənd ˈθɪŋk əˈbaʊt ɪt", "So the short answer is: write what you know, write a lot, and let the quality of the work rise to the top.": "səʊ ðə ˈʃɔːt ˈɑːnsə ɪz ˈraɪt wɒt juː ˈnəʊ ˈraɪt ə ˈlɒt ənd ˈlet ðə ˈkwɒlɪtɪ əv ðə ˈwɜːk ˈraɪz tə ðə ˈtɒp", "So, in short, what is the answer?": "səʊ ɪn ˈʃɔːt wɒt ɪz ðə ˈɑːnsə", "Space travel was imagined in Jules Verne and H. G. Wells long before it was real, and some companies now hire science-fiction writers as advisers.": "ˈspeɪs ˈtrævəl wəz ɪˈmædʒɪnd ɪn ˈdʒuːlz ˈvɜːn ənd ˈeɪtʃ ˈdʒiː ˈwelz ˈlɒŋ bɪˈfɔː ɪt wəz ˈriəl ənd səm ˈkʌmpənɪz ˈnaʊ ˈhaɪə ˈsaɪənsfɪkʃən ˈraɪtəz əz əˈdvaɪzəz", "Sure. According to the article, the answer has three parts. Let me take them one by one.": "ˈʃɔː əˈkɔːdɪŋ tə ðə ˈɑːtɪkl ðə ˈɑːnsə həz ˈθriː ˈpɑːts ˈlet miː ˈteɪk ðəm wɒn baɪ wɒn", "Take Coco, 《寻梦环游记》: the family story and Mexican culture are what the writers really knew. Take 《我不是药神》: the story came from the real patients the director had met.": "ˈteɪk ˈkəʊkəʊ ðə ˈfæmɪlɪ ˈstɔːrɪ ənd ˈmeksɪkən ˈkʌltʃə(r) ə wɒt ðə ˈraɪtəz ˈriəlɪ ˈnjuː ˈteɪk ðə ˈstɔːrɪ ˈkeɪm frəm ðə ˈriəl ˈpeɪʃənts ðə daɪˈrektə həd ˈmet", "Thank you. That's very clear.": "ˈθæŋk juː ðæts ˈverɪ ˈkliə", "That is why I think the question is bigger than television. As long as people need to connect with one another, media will keep changing shape, and the ones that outlast a trend are usually the ones that respect what people really need, not only what they click.": "ðət ɪz waɪ aɪ ˈθɪŋk ðə ˈkwestʃən ɪz ˈbɪɡə ðən ˈtelɪvɪʒən əz ˈlɒŋ əz ˈpiːpəl ˈniːd tə kəˈnekt wɪð wɒn əˈnʌðə ˈmiːdiə wəl ˈkiːp ˈtʃeɪndʒɪŋ ˈʃeɪp ənd ðə wɒnz ðət ˌaʊtˈlɑːst ə trend ə ˈjuːʒuːəlɪ ðə wɒnz ðət rɪˈspekt wɒt ˈpiːpəl ˈriəlɪ ˈniːd nɒt ˈəʊnlɪ wɒt ðeɪ ˈklɪk", "The article adds more ideas: the user should become the producer of his own show; interruptive advertising should die, because a few friendly sponsors that fit the theme are better; radio should be local and global at the same time; and everything should be recorded and searchable.": "ðə ˈɑːtɪkl ˈædz ˈmɔː aɪˈdiəz ðə ˈjuːzə(r) ʃəd bɪˈkʌm ðə prəˈdjuːsə əv hɪz ˈəʊn ˈʃəʊ ˌɪntəˈrʌptɪv ˈædvətaɪzɪŋ ʃəd ˈdaɪ bɪˈkɒz ə ˈfjuː ˈfrendlɪ ˈspɒnsəz ðət ˈfɪt ðə ˈθiːm ə ˈbetə ˈreɪdɪəʊ ʃəd biː ˈləʊkəl ənd ˈɡləʊbəl ət ðə ˈseɪm ˈtaɪm ənd ˈevrɪθɪŋ ʃəd biː rɪˈkɔːdɪd ənd ˈsɜːtʃəbl", "The first part is the blame. Do not blame only the young and untrained staff; the real blame lies in the culture of the industry.": "ðə ˈfɜːst ˈpɑːt ɪz ðə ˈbleɪm duː nɒt ˈbleɪm ˈəʊnlɪ ðə ˈjʌŋ ənd ʌˈntreɪnd ˈstɑːf ðə ˈriəl ˈbleɪm ˈlaɪz ɪn ðə ˈkʌltʃə(r) əv ðə ˈɪndʌstrɪ", "The first point is that structure matters, but what separates a great screenplay from a good one is the script itself: the writer makes the audience care about the people and keeps them reading. A great script has great dialogue, interesting subject matter, sympathetic characters and real passion for the story, and her rule is simple - write what you know.": "ðə ˈfɜːst ˈpɔɪnt ɪz ðət ˈstrʌktʃə ˈmætəz bət wɒt ˈsepəreɪts ə ˈɡreɪt ˈskriːnpleɪ frəm ə ˈɡʊd wɒn ɪz ðə skrɪpt ɪˈtself ðə ˈraɪtə ˈmeɪks ðə ˈɔːdiəns ˈkeə əˈbaʊt ðə ˈpiːpəl ənd ˈkiːps ðəm ˈriːdɪŋ ə ˈɡreɪt skrɪpt həz ˈɡreɪt ˈdaɪəlɒɡ ˈɪntrestɪŋ ˈsʌbdʒekt ˈmætə ˌsɪmpəˈθetɪk ˈkærɪktəz ənd ˈriəl ˈpæʃn fə ðə ˈstɔːrɪ ənd hə ˈruːl ɪz ˈsɪmpəl ˈraɪt wɒt juː ˈnəʊ", "The first point is that the form of a medium matters more than its content. The medium itself changes the way we think and feel. McLuhan compares the content to the juicy piece of meat carried by the burglar to distract the watchdog of the mind.": "ðə ˈfɜːst ˈpɔɪnt ɪz ðət ðə ˈfɔːm əv ə ˈmiːdiəm ˈmætəz ˈmɔː ðən ɪts ˈkɒntent ðə ˈmiːdiəm ɪˈtself ˈtʃeɪndʒɪz ðə ˈweɪ wiː ˈθɪŋk ənd ˈfiːl məˈkluːhæn kəˈmpeəz ðə ˈkɒntent tə ðə ˈdʒuːsɪ ˈpiːs əv ˈmiːt ˈkærɪd baɪ ðə ˈbɜːɡlə(r) tə dɪˈstrækt ðə ˈwɒtdɒɡ əv ðə ˈmaɪnd", "The first point is the definition: science fiction works like a future report. The writer imagines a technology first, and engineers build it later.": "ðə ˈfɜːst ˈpɔɪnt ɪz ðə defɪˈnɪʃən ˈsaɪəns ˈfɪkʃən ˈwɜːks ˈlaɪk ə ˈfjuːtʃə rɪˈpɔːt ðə ˈraɪtə ɪˈmædʒɪnz ə teˈknɒlədʒɪ ˈfɜːst ənd ˌendʒɪˈnɪəz ˈbɪld ɪt ˈleɪtə", "The first point is the editor. His business depends on advertising money, and the advertisers only pay if there is a big group of readers. So he must hold readers together, but hard news is interesting only for a short time; a paper also carries society pages, stories about celebrities, sports, women's pages, cooking and comic strips. In the article's words, a newspaper becomes the printed diary of the home town.": "ðə ˈfɜːst ˈpɔɪnt ɪz ðə ˈedɪtə hɪz ˈbɪznəs dɪˈpendz ɒn ˈædvətaɪzɪŋ ˈmʌnɪ ənd ðə ədˈvaɪzəz ˈəʊnlɪ ˈpeɪ ɪf ðə ɪz ə ˈbɪɡ ˈɡruːp əv ˈriːdəz səʊ hiː mʌst ˈhəʊld ˈriːdəz təˈɡeðə bət ˈhɑːd ˈnjuːz ɪz ˈɪntrestɪŋ ˈəʊnlɪ fə ə ˈʃɔːt ˈtaɪm ə ˈpeɪpə ˈɔːlsəʊ ˈkærɪz səˈsaɪətɪ ˈpeɪdʒɪz ˈstɔːrɪz əˈbaʊt səˈlebrəti ˈspɔːts ˈwɪmɪnz ˈpeɪdʒɪz ˈkʊkɪŋ ənd ˈkɒmɪk ˈstrɪps ɪn ðə ˈɑːtɪkəlz ˈwɜːdz ə ˈnjuːzpeɪpə bɪˈkʌmz ðə ˈprɪntɪd ˈdaɪərɪ əv ðə ˈhəʊm ˈtaʊn", "The first point is to embrace convergence - use the Internet instead of fighting it. The second point is to focus on uniqueness and thematic content, because a station needs a clear theme and its own identity. The third point is to keep radio's own strength, the live human voice and real-time reporting, and combine it with new media technology.": "ðə ˈfɜːst ˈpɔɪnt ɪz tə ɪmˈbreɪs kəˈnvɜːdʒəns ˈjuːs ðə ˈɪntənet ɪˈnsted əv ˈfaɪtɪŋ ɪt ðə ˈsekənd ˈpɔɪnt ɪz tə ˈfəʊkəs ɒn juːniːˈknes ənd θiˈmætɪk ˈkɒntent bɪˈkɒz ə ˈsteɪʃən ˈniːdz ə ˈkliə ˈθiːm ənd ɪts ˈəʊn aɪˈdentɪtɪ ðə ˈθɜːd ˈpɔɪnt ɪz tə ˈkiːp ˈreɪdɪəʊz ˈəʊn ˈstreŋθ ðə laɪv ˈhjuːmən ˈvɔɪs ənd ˈriəltaɪm rɪˈpɔːtɪŋ ənd kəˈmbaɪn ɪt wɪð ˈnjuː ˈmiːdiə teˈknɒlədʒɪ", "The same news in a paper and on TV works in different ways: in the article the fact comes first and the analysis second, but in the video the picture comes first and the words are only a subtitle.": "ðə ˈseɪm ˈnjuːz ɪn ə ˈpeɪpə ənd ɒn tiˈːviː ˈwɜːks ɪn ˈdɪfrənt ˈweɪz ɪn ðə ˈɑːtɪkl ðə ˈfækt ˈkʌmz ˈfɜːst ənd ðə əˈnæləsɪs ˈsekənd bət ɪn ðə ˈvɪdɪəʊ ðə ˈpɪktʃə ˈkʌmz ˈfɜːst ənd ðə ˈwɜːdz ə ˈəʊnlɪ ə ˈsʌbtaɪtəl", "The search function changes the role of the listener too. A radio station that records everything is no longer only broadcasting; it is building a library that people can look into whenever they want, and that library is a very good reason to stay with the station.": "ðə ˈsɜːtʃ ˈfʌŋkʃən ˈtʃeɪndʒɪz ðə ˈrəʊl əv ðə ˈlɪsənə ˈtuː ə ˈreɪdɪəʊ ˈsteɪʃən ðət ˈrekɔːdz ˈevrɪθɪŋ ɪz ˈnəʊ ˈlɒŋɡə ˈəʊnlɪ ˈbrɔːdkɑːstɪŋ ɪt ɪz ˈbɪldɪŋ ə ˈlaɪbrəri ðət ˈpiːpəl kən ˈlʊk ˈɪntə weˈnevə ðeɪ ˈwɒnt ənd ðət ˈlaɪbrəri ɪz ə ˈverɪ ˈɡʊd ˈriːzən tə ˈsteɪ wɪð ðə ˈsteɪʃən", "The second part is the reasons. First, the casualization of the industry: after deregulation and the coming of independent production companies, there is no formal training system, only short-term contracts and far more people than jobs. Second, the buyers want cheap and popular programmes with a cast, with jeopardy and a clear narrative arc, so producers create a dramatic truth and blur reality. Third, ratings pressure: everyone is hungry for new formats, and a new person whose idea fails quickly is cast aside.": "ðə ˈsekənd ˈpɑːt ɪz ðə ˈriːzənz ˈfɜːst ðə ˌkæʒuəlaɪˈzeɪʃn əv ðə ˈɪndʌstrɪ ˈɑːftə dɪˌreɡjʊˈleɪʃn ənd ðə ˈkʌmɪŋ əv ɪndɪˈpendənt prəˈdʌkʃən ˈkʌmpənɪz ðə ɪz ˈnəʊ ˈfɔːməl ˈtreɪnɪŋ ˈsɪstəm ˈəʊnlɪ ˈʃɔːttɜːm ˈkɒntrækts ənd ˈfɑː ˈmɔː ˈpiːpəl ðən ˈdʒɒbz ˈsekənd ðə ˈbaɪəz ˈwɒnt ˈtʃiːp ənd ˈpɒpjʊlə ˈprəʊɡræmz wɪð ə ˈkɑːst wɪð ˈdʒepədi ənd ə ˈkliə ˈnærətɪv ˈɑːk səʊ prəˈdjuːsəz kriˈːeɪt ə drəˈmætɪk ˈtruːθ ənd ˈblɜː rɪˈælɪtɪ ˈθɜːd ˈreɪtɪŋz ˈpreʃə ˈevrɪwɒn ɪz ˈhʌŋɡrɪ fə ˈnjuː ˈfɔːmæts ənd ə ˈnjuː ˈpɜːsən huːz aɪˈdiə ˈfeɪlz ˈkwɪklɪ ɪz ˈkɑːst əˈsaɪd", "The second point is that different media shape thought differently. Print made people think in a linear and sequential way, and it pushed work into more specialization. Television uses picture, sound and movement together, so it is warmer and more participatory; McLuhan even said that TV would bring back a balance of our senses and turn the world into a global village.": "ðə ˈsekənd ˈpɔɪnt ɪz ðət ˈdɪfrənt ˈmiːdiə ˈʃeɪp ˈθɔːt ˈdɪfrəntlɪ ˈprɪnt ˈmeɪd ˈpiːpəl ˈθɪŋk ɪn ə ˈlɪniə(r) ənd sɪˈkwenʃl ˈweɪ ənd ɪt ˈpʊʃt ˈwɜːk ˈɪntə ˈmɔː ˌspeʃəlaɪˈzeɪʃn ˈtelɪvɪʒən ˈjuːsɪz ˈpɪktʃə ˈsaʊnd ənd ˈmuːvmənt təˈɡeðə səʊ ɪt ɪz ˈwɔːmə ənd ˈmɔː pɑːˈtɪsɪpeɪtəri məˈkluːhæn ˈiːvən ˈsed ðət tiˈːviː wəd ˈbrɪŋ ˈbæk ə ˈbæləns əv ˈaʊə ˈsensɪz ənd ˈtɜːn ðə ˈwɜːld ˈɪntə ə ˈɡləʊbəl ˈvɪlɪdʒ", "The second point is the examples. The video phone appears in 2001: A Space Odyssey, and AT&T really built one in the 1960s. Old stories show people writing with a finger on a flat screen, which became the first digital notepad and later the phone touch screen. HAL 9000 and the computer voice of Star Trek are close relatives of Siri, 小爱同学 and Amazon Echo. And Snow Crash describes a world the audience enters with a device you wear.": "ðə ˈsekənd ˈpɔɪnt ɪz ðə ɪˈɡzɑːmpəlz ðə ˈvɪdɪəʊ ˈfəʊn əˈpiəz ɪn ə ˈspeɪs ˈɒdɪsɪ ənd ət ˈtiː ˈriəlɪ ˈbɪlt wɒn ɪn ðə ˈes ˈəʊld ˈstɔːrɪz ˈʃəʊ ˈpiːpəl ˈraɪtɪŋ wɪð ə ˈfɪŋɡə ɒn ə ˈflæt ˈskriːn wɪtʃ bɪˈkeɪm ðə ˈfɜːst ˈdɪdʒɪtəl ˈnəʊtpæd ənd ˈleɪtə ðə ˈfəʊn ˈtʌtʃ ˈskriːn ˈhæl ənd ðə kəˈmpjuːtə ˈvɔɪs əv ˈstɑː ˈtrek ə ˈkləʊs ˈrelətɪvz əv ˈsiərɪ ənd ˈæməzən ˈekəʊ ənd ˈsnəʊ ˈkræʃ dɪˈskraɪbz ə ˈwɜːld ðə ˈɔːdiəns ˈentəz wɪð ə dɪˈvaɪs juː ˈweə", "The second point is the readers. There are two kinds: some people find their own lives interesting and want local news about themselves; others find their own lives dull and live a more exciting life through the glamorous private lives of imaginary people. And readers judge the news by their own experience and their own stereotype, because the law gives an ordinary reader no right to complain.": "ðə ˈsekənd ˈpɔɪnt ɪz ðə ˈriːdəz ðə ə ˈtuː ˈkaɪndz səm ˈpiːpəl ˈfaɪnd ðeə ˈəʊn ˈlaɪvz ˈɪntrestɪŋ ənd ˈwɒnt ˈləʊkəl ˈnjuːz əˈbaʊt ðeˈmselvz ˈʌðəz ˈfaɪnd ðeə ˈəʊn ˈlaɪvz ˈdʌl ənd laɪv ə ˈmɔː ɪˈksaɪtɪŋ ˈlaɪf ˈθruː ðə ˈɡlæmərəs ˈpraɪvət ˈlaɪvz əv ɪˈmædʒɪnəri ˈpiːpəl ənd ˈriːdəz dʒʌdʒ ðə ˈnjuːz baɪ ðeə ˈəʊn ɪˈkspiərɪəns ənd ðeə ˈəʊn ˈsteriətaɪp bɪˈkɒz ðə ˈlɔː ˈɡɪvz ən ˈɔːdɪnərɪ ˈriːdə ˈnəʊ ˈraɪt tə kəˈmpleɪn", "The second point is the two myths. One, you must write for the current trend to get attention - no, the industry moves at lightning speed, and the trend may be over before the film reaches the street. Two, you must be famous - no, the young playwright she hired had never written a screenplay, and his fresh voice inspired her to take a chance. It is really about the quality of the work.": "ðə ˈsekənd ˈpɔɪnt ɪz ðə ˈtuː ˈmɪθs wɒn juː mʌst ˈraɪt fə ðə ˈkʌrənt trend tə ˈɡet əˈtenʃən ˈnəʊ ðə ˈɪndʌstrɪ ˈmuːvz ət ˈlaɪtnɪŋ ˈspiːd ənd ðə trend meɪ biː əʊˈvə bɪˈfɔː ðə ˈfɪlm ˈriːtʃɪz ðə ˈstriːt ˈtuː juː mʌst biː ˈfeɪməs ˈnəʊ ðə ˈjʌŋ ˈpleɪraɪt ʃiː ˈhaɪəd həd ˈnevə ˈrɪtən ə ˈskriːnpleɪ ənd hɪz ˈfreʃ ˈvɔɪs ɪˈnspaɪəd hə tə ˈteɪk ə ˈtʃɑːns ɪt ɪz ˈriəlɪ əˈbaʊt ðə ˈkwɒlɪtɪ əv ðə ˈwɜːk", "The third part is what to do. Proper training for serious factual programmes; honest facts and clear editing rules, so any reconstruction is marked as a reconstruction; clear responsibility, because the editor and producer must be able to say no and take the blame; and rules that really work - an industry code, an independent regulator and a safe way to report a problem. The audience needs honesty as much as the studio does.": "ðə ˈθɜːd ˈpɑːt ɪz wɒt tə duː ˈprɒpə ˈtreɪnɪŋ fə ˈsiərɪəs ˈfæktʃuːəl ˈprəʊɡræmz ˈɒnɪst ˈfækts ənd ˈkliə ˈedɪtɪŋ ˈruːlz səʊ ˈeni ˌriːkənˈstrʌkʃn ɪz ˈmɑːkt əz ə ˌriːkənˈstrʌkʃn ˈkliə rɪspɒnsəˈbɪlɪtɪ bɪˈkɒz ðə ˈedɪtə ənd prəˈdjuːsə mʌst biː ˈeɪbəl tə ˈseɪ ˈnəʊ ənd ˈteɪk ðə ˈbleɪm ənd ˈruːlz ðət ˈriəlɪ ˈwɜːk ən ˈɪndʌstrɪ kəʊd ən ɪndɪˈpendənt ˈreɡjuleɪtə(r) ənd ə ˈseɪf ˈweɪ tə rɪˈpɔːt ə ˈprɒbləm ðə ˈɔːdiəns ˈniːdz ˈɒnɪstɪ əz ˈmʌtʃ əz ðə ˈstjuːdɪəʊ dəz", "The third point is that the user is now the media. We watch short videos, we scroll and swipe, and we make the videos and write the posts ourselves. The audience of a video decides in one second whether to stay or to go.": "ðə ˈθɜːd ˈpɔɪnt ɪz ðət ðə ˈjuːzə(r) ɪz ˈnaʊ ðə ˈmiːdiə wiː ˈwɒtʃ ˈʃɔːt ˈvɪdɪəʊz wiː skrəʊl ənd swaɪp ənd wiː ˈmeɪk ðə ˈvɪdɪəʊz ənd ˈraɪt ðə ˈpəʊsts aʊəˈselvz ðə ˈɔːdiəns əv ə ˈvɪdɪəʊ dɪˈsaɪdz ɪn wɒn ˈsekənd ˈweðə tə ˈsteɪ ə tə ˈɡəʊ", "The third point is the advertisers. They pay for exactly this group of customers, so news gives the paper its name, but the daily features give it its readers and its market. The audience of a paper is a business product before it is a public service.": "ðə ˈθɜːd ˈpɔɪnt ɪz ðə ədˈvaɪzəz ðeɪ ˈpeɪ fə ɪˈɡzæktlɪ ðɪs ˈɡruːp əv ˈkʌstəməz səʊ ˈnjuːz ˈɡɪvz ðə ˈpeɪpə ɪts ˈneɪm bət ðə ˈdeɪlɪ ˈfiːtʃəz ˈɡɪv ɪt ɪts ˈriːdəz ənd ɪts ˈmɑːkɪt ðə ˈɔːdiəns əv ə ˈpeɪpə ɪz ə ˈbɪznəs ˈprɒdʌkt bɪˈfɔː ɪt ɪz ə ˈpʌblɪk ˈsɜːvɪs", "The third point is the practical side. An agent comes in many ways - who you know, being in the right place at the right time, self-promotion or luck - and her advice is to stop worrying about the agent and write something wonderful, because good work will rise to the top. The user of a script is the reader who never sleeps.": "ðə ˈθɜːd ˈpɔɪnt ɪz ðə ˈpræktɪkəl ˈsaɪd ən ˈeɪdʒənt ˈkʌmz ɪn ˈmenɪ ˈweɪz huː juː ˈnəʊ ˈbiːɪŋ ɪn ðə ˈraɪt ˈpleɪs ət ðə ˈraɪt ˈtaɪm ˈselfprəməʊʃən ə ˈlʌk ənd hə əˈdvaɪs ɪz tə ˈstɒp ˈwʌrɪɪŋ əˈbaʊt ðə ˈeɪdʒənt ənd ˈraɪt ˈsʌmθɪŋ ˈwʌndəfəl bɪˈkɒz ˈɡʊd ˈwɜːk wəl ˈraɪz tə ðə ˈtɒp ðə ˈjuːzə(r) əv ə skrɪpt ɪz ðə ˈriːdə huː ˈnevə ˈsliːps", "The third point is the warning side. 1984 warns us about surveillance, Brave New World warns about drugs and the loss of privacy, and many stories ask what happens if a machine does not follow human rules. That is why companies ask writers for help. Every user of a new technology should ask the same questions the writers ask.": "ðə ˈθɜːd ˈpɔɪnt ɪz ðə ˈwɔːnɪŋ ˈsaɪd ˈwɔːnz əs əˈbaʊt sɜːˈveɪləns ˈbreɪv ˈnjuː ˈwɜːld ˈwɔːnz əˈbaʊt ˈdrʌɡz ənd ðə ˈlɒs əv ˈprɪvəsi ənd ˈmenɪ ˈstɔːrɪz ˈɑːsk wɒt ˈhæpənz ɪf ə məˈʃiːn dəz nɒt ˈfɒləʊ ˈhjuːmən ˈruːlz ðət ɪz waɪ ˈkʌmpənɪz ˈɑːsk ˈraɪtəz fə ˈhelp ˈevri ˈjuːzə(r) əv ə ˈnjuː teˈknɒlədʒɪ ʃəd ˈɑːsk ðə ˈseɪm ˈkwestʃənz ðə ˈraɪtəz ˈɑːsk", "The audience is not fooled for long. When people compare what they see on the screen with what really happens on their own street, the gap becomes harder and harder to hide, and a programme that has lied once loses the trust of the whole community for a very long time.": "ðə ˈɔːdiəns ɪz nɒt ˈfuːld fə ˈlɒŋ wen ˈpiːpəl kəˈmpeə wɒt ðeɪ ˈsiː ɒn ðə ˈskriːn wɪð wɒt ˈriəlɪ ˈhæpənz ɒn ðeə ˈəʊn ˈstriːt ðə ˈɡæp bɪˈkʌmz ˈhɑːdə ənd ˈhɑːdə tə ˈhaɪd ənd ə ˈprəʊɡræm ðət həz ˈlaɪd ˈwʌns ˈluːzɪz ðə ˈtrʌst əv ðə ˈhəʊl kəˈmjuːnɪtɪ fə ə ˈverɪ ˈlɒŋ ˈtaɪm", "Think about what this means for a small local paper. It cannot compete with the Internet on breaking news, so it has to sell what the Internet cannot give: the names of your neighbours, the shops on your own street, and the schools your children walk to every morning.": "ˈθɪŋk əˈbaʊt wɒt ðɪs ˈmiːnz fə ə ˈsmɔːl ˈləʊkəl ˈpeɪpə ɪt ˈkænɒt kəˈmpiːt wɪð ðə ˈɪntənet ɒn ˈbreɪkɪŋ ˈnjuːz səʊ ɪt həz tə ˈsel wɒt ðə ˈɪntənet ˈkænɒt ˈɡɪv ðə ˈneɪmz əv jə ˈneɪbəz ðə ˈʃɒps ɒn jə ˈəʊn ˈstriːt ənd ðə ˈskuːlz jə ˈtʃɪldrən ˈwɔːk tə ˈevri ˈmɔːnɪŋ", "Yes. Keep the three points in your head and use one clear example. That is enough for three minutes.": "ˈjes ˈkiːp ðə ˈθriː ˈpɔɪnts ɪn jə ˈhed ənd ˈjuːs wɒn ˈkliə ɪɡˈzɑːmpl ðət ɪz ɪˈnʌf fə ˈθriː ˈmɪnɪts", "You can hear this change in one minute of listening. In the old days you waited for your favourite programme and wrote down the time; now the show is waiting for you on your phone, and you can even leave a comment that becomes part of the next episode of the same programme.": "juː kən ˈhiə ðɪs ˈtʃeɪndʒ ɪn wɒn ˈmɪnɪt əv ˈlɪsənɪŋ ɪn ðə ˈəʊld ˈdeɪz juː ˈweɪtɪd fə jə ˈfeɪvrɪt ˈprəʊɡræm ənd ˈrəʊt ˈdaʊn ðə ˈtaɪm ˈnaʊ ðə ˈʃəʊ ɪz ˈweɪtɪŋ fə juː ɒn jə ˈfəʊn ənd juː kən ˈiːvən ˈliːv ə ˈkɒment ðət bɪˈkʌmz ˈpɑːt əv ðə ˈnekst ˈepɪsəʊd əv ðə ˈseɪm ˈprəʊɡræm", "You can see it in the products we use every day. The idea of a voice assistant came from stories about machines that talk, and the idea of virtual glasses came from decades of stories about seeing another world. Fiction gives the engineers a picture to build.": "juː kən ˈsiː ɪt ɪn ðə ˈprɒdʌkts wiː ˈjuːs ˈevri ˈdeɪ ðə aɪˈdiə əv ə ˈvɔɪs əˈsɪstənt ˈkeɪm frəm ˈstɔːrɪz əˈbaʊt məˈʃiːnz ðət ˈtɔːk ənd ðə aɪˈdiə əv ˈvɜːtʃuəl ˈɡlɑːsɪz ˈkeɪm frəm ˈdekeɪdz əv ˈstɔːrɪz əˈbaʊt ˈsiːɪŋ əˈnʌðə ˈwɜːld ˈfɪkʃən ˈɡɪvz ðə ˌendʒɪˈnɪəz ə ˈpɪktʃə tə ˈbɪld", "You can see this in the films that people still love years later. The story may be very small, but the people inside it are real: a family, a doctor, a group of neighbours. The special effects become old-fashioned and a little funny, and the writing is still there.": "juː kən ˈsiː ðɪs ɪn ðə ˈfɪlmz ðət ˈpiːpəl ˈstɪl ˈlʌv ˈjiəz ˈleɪtə ðə ˈstɔːrɪ meɪ biː ˈverɪ ˈsmɔːl bət ðə ˈpiːpəl ɪˈnsaɪd ɪt ə ˈriəl ə ˈfæmɪlɪ ə ˈdɒktə ə ˈɡruːp əv ˈneɪbəz ðə ˈspeʃəl ɪˈfekts bɪˈkʌm ˈəʊldfæʃənd ənd ə ˈlɪtəl ˈfʌnɪ ənd ðə ˈraɪtɪŋ ɪz ˈstɪl ðə"}};
+
+var SLOTS = DATA.slots, TOPICS = DATA.topics, WORDS = DATA.words, ROUNDS = DATA.rounds;
+var IPAMAP = DATA.ipa || {};   // IPA-SENT: 整句音标表
+var SHARED_IDX = DATA.sharedIdx || [], SAMEHEAD_IDX = DATA.sameheadIdx || [];
+
+function h(tag, cls, html){
+  var e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(html !== undefined && html !== null) e.innerHTML = html;
+  return e;
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function mmss(sec){
+  sec = Math.max(0, Math.round(sec));
+  var m = Math.floor(sec/60), s = sec%60;
+  return (m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+function hhmmss(sec){
+  sec = Math.max(0, Math.round(sec));
+  var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60;
+  return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(s<10?'0':'')+s;
+}
+var ICON_SOUND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+var ICON_STAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>';
+
+/* ---------- speech ---------- */
+var voicesReady = false;
+function pickVoice(){
+  if(!window.speechSynthesis) return null;
+  var vs = speechSynthesis.getVoices();
+  if(!vs.length) return null;
+  var pref = ['Samantha','Alex','Daniel','Karen','Google US English','Microsoft Aria'];
+  for(var i=0;i<pref.length;i++){
+    for(var j=0;j<vs.length;j++){
+      if(vs[j].name.indexOf(pref[i])>=0 && /en/i.test(vs[j].lang)) return vs[j];
+    }
+  }
+  for(var k=0;k<vs.length;k++){ if(/en-US/i.test(vs[k].lang)) return vs[k]; }
+  return null;
+}
+/* IPA-SENT: 整句音标 */
+function ipaOfSentence(text){
+  if(!text) return '';
+  if(IPAMAP[text]) return IPAMAP[text];
+  var plain = String(text).replace(/⟦/g,'').replace(/⟧/g,'');
+  var w = IPAMAP.__w || {};
+  var parts = plain.match(/[A-Za-z][A-Za-z'’-]*/g) || [];
+  var out = [];
+  for(var i=0;i<parts.length;i++){ if(w[parts[i].toLowerCase()]) out.push(w[parts[i].toLowerCase()]); }
+  return out.join(' ');
+}
+function makeIpaRow(text){
+  var row = h('div','ln-ipa');
+  var ipa = ipaOfSentence(text);
+  if(!ipa) return null;
+  var sp = h('span','ipa-sent');
+  sp.textContent = '/' + ipa + '/';
+  row.appendChild(sp);
+  var btn = h('button','icon mini no-print');
+  btn.innerHTML = ICON_SOUND;
+  btn.title = '朗读整句';
+  btn.addEventListener('click', function(){ speak(text, btn); });
+  row.appendChild(btn);
+  return row;
+}
+function speak(text, btn){
+  if(!window.speechSynthesis){ return; }
+  try{
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US'; u.rate = 0.92; u.pitch = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    if(btn){ btn.classList.add('spk-on'); }
+    u.onend = function(){ if(btn) btn.classList.remove('spk-on'); };
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+if(window.speechSynthesis){ speechSynthesis.onvoiceschanged = function(){ voicesReady = true; }; }
+
+/* ---------- storage ---------- */
+var LS = {
+  get: function(k, d){ try{ var v = localStorage.getItem('sprint_'+k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set: function(k, v){ try{ localStorage.setItem('sprint_'+k, JSON.stringify(v)); }catch(e){} }
+};
+var good = LS.get('good', {});
+var stuck = LS.get('stuck', {});
+var counts = LS.get('counts', {});
+function saveGood(){ LS.set('good', good); }
+function saveStuck(){ LS.set('stuck', stuck); }
+function saveCounts(){ LS.set('counts', counts); }
+
+/* ---------- master timer ---------- */
+var TOTAL = 180*60;
+var elapsed = LS.get('elapsed', 0);
+if(elapsed < 0) elapsed = 0;
+var running = false, lastTick = 0;
+
+function currentRound(){
+  for(var i=0;i<ROUNDS.length;i++){
+    if(elapsed < ROUNDS[i].end*60) return i;
+  }
+  return ROUNDS.length-1;
+}
+function beep(times){
+  try{
+    var ctx = new (window.AudioContext||window.webkitAudioContext)();
+    var n = times||2;
+    for(var i=0;i<n;i++){
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type='sine'; o.frequency.value = i%2 ? 880 : 660;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime + i*0.28);
+      g.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + i*0.28 + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i*0.28 + 0.24);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + i*0.28); o.stop(ctx.currentTime + i*0.28 + 0.26);
+    }
+  }catch(e){}
+}
+function updateTimer(){
+  var rem = Math.max(0, TOTAL - elapsed);
+  document.getElementById('masterTime').textContent = hhmmss(rem);
+  document.getElementById('chipTimer').textContent = hhmmss(rem);
+  document.getElementById('masterBar').style.width = Math.min(100, elapsed/TOTAL*100) + '%';
+  var ri = currentRound();
+  var r = ROUNDS[ri];
+  var phase = document.getElementById('masterPhase');
+  if(rem <= 0){
+    phase.textContent = '时间到 · 现在只看速查卡';
+  } else {
+    var inRound = Math.max(0, r.end*60 - elapsed);
+    phase.textContent = '第 '+(ri+1)+' 轮 · '+r.title+'　本轮还剩 '+mmss(inRound);
+  }
+  var chips = document.querySelectorAll('.rchip');
+  for(var i=0;i<chips.length;i++){
+    var rr = ROUNDS[i];
+    var act = (i===ri && rem>0);
+    chips[i].className = 'pill rchip' + (act ? ' live' : '');
+    chips[i].textContent = act ? ('本轮 '+mmss(Math.max(0, rr.end*60 - elapsed))) : ('本轮 '+rr.min+' 分钟');
+  }
+  var roundCards = document.querySelectorAll('.timeline li');
+  for(var j=0;j<roundCards.length;j++){
+    var started = elapsed >= ROUNDS[j].start*60;
+    roundCards[j].className = started ? 'done' : '';
+  }
+}
+function tick(){
+  if(!running) return;
+  var now = Date.now();
+  var d = (now - lastTick)/1000;
+  lastTick = now;
+  var prevRound = currentRound();
+  elapsed = Math.min(TOTAL, elapsed + d);
+  var nowRound = currentRound();
+  if(nowRound !== prevRound){ beep(2); }
+  if(elapsed >= TOTAL){ running = false; beep(4); }
+  LS.set('elapsed', Math.round(elapsed));
+  updateTimer();
+  renderQuizClock();
+}
+document.getElementById('btnMaster').addEventListener('click', function(){
+  running = !running;
+  if(running){ lastTick = Date.now(); }
+  this.querySelector('span').textContent = running ? '暂停' : (elapsed>0 ? '继续' : '开始冲刺');
+  this.classList.toggle('primary', !running);
+  updateTimer();
+});
+document.getElementById('btnReset').addEventListener('click', function(){
+  elapsed = 0; running = false; LS.set('elapsed', 0);
+  document.getElementById('btnMaster').querySelector('span').textContent = '开始冲刺';
+  document.getElementById('btnMaster').classList.add('primary');
+  updateTimer();
+});
+document.getElementById('btnPrint').addEventListener('click', function(){ window.print(); });
+
+/* ---------- rounds ---------- */
+function renderRounds(){
+  var box = document.getElementById('rounds');
+  ROUNDS.forEach(function(r, idx){
+    var li = h('li');
+    var card = h('div','round-card');
+    var top = h('div','round-top');
+    top.appendChild(h('span','round-no','ROUND '+(idx+1)));
+    top.appendChild(h('span','round-title', esc(r.title)));
+    var sp = h('span','round-time','第 '+r.start+'–'+r.end+' 分钟');
+    top.appendChild(sp);
+    var chip = h('span','pill rchip','本轮 '+r.min+' 分钟');
+    top.appendChild(chip);
+    card.appendChild(top);
+    var body = h('div','rbody');
+    var ul = h('ul');
+    r.do.forEach(function(x){ ul.appendChild(h('li', null, esc(x))); });
+    body.appendChild(ul);
+    var gate = h('div','gate');
+    gate.innerHTML = '<b>达标线</b><p>'+esc(r.gate)+'</p><p style="margin-top:6px"><b>卡住了怎么办</b>：'+esc(r.fix)+'</p>';
+    body.appendChild(gate);
+    card.appendChild(body);
+    var row = h('div','rrow');
+    var btn = h('button','ghost');
+    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>开始本轮</span>';
+    btn.addEventListener('click', function(){
+      elapsed = r.start*60; running = true; lastTick = Date.now();
+      document.getElementById('btnMaster').querySelector('span').textContent = '暂停';
+      document.getElementById('btnMaster').classList.remove('primary');
+      updateTimer();
+      li.scrollIntoView({behavior:'smooth', block:'center'});
+    });
+    row.appendChild(btn);
+    card.appendChild(row);
+    li.appendChild(card);
+    box.appendChild(li);
+  });
+}
+
+/* ---------- skeleton ---------- */
+function renderSkeleton(){
+  var body = document.getElementById('skelBody');
+  SLOTS.forEach(function(s){
+    var tr = h('tr', s.fixed ? 'fixed' : '');
+    var td1 = h('td', 'mono muted', String(s.i));
+    var td2 = h('td');
+    td2.innerHTML = '<span class="tag '+(s.fixed?'f':'')+'">'+(s.fixed?'死记':'换内容')+'</span>';
+    var td3 = h('td');
+    var en = h('div','en');
+    en.innerHTML = '<span class="spk">'+s.spk+'</span>'+s.en;
+    td3.appendChild(en);
+    var ipaRow = makeIpaRow(s.plain || '');
+    if(ipaRow) td3.appendChild(ipaRow);
+    td3.appendChild(h('span','slot-zh', esc(s.zh)));
+    var sp = h('button','icon no-print');
+    sp.style.marginTop = '4px';
+    sp.innerHTML = ICON_SOUND;
+    sp.title = '朗读';
+    sp.addEventListener('click', function(){ speak(s.plain, sp); });
+    td3.appendChild(sp);
+    tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    body.appendChild(tr);
+  });
+}
+
+/* ---------- topics ---------- */
+var CHECKS = ['5 秒内说出起头句','4 个关键词 60 秒内说全','讲了至少 1 个具体例子','收尾句接得上','全程没停超过 5 秒'];
+function renderTopics(){
+  var grid = document.getElementById('topicGrid');
+  TOPICS.forEach(function(t){
+    var card = h('div','topic');
+    card.appendChild(h('div','unit', esc(t.unit)));
+    card.appendChild(h('h3', null, esc(t.zh)));
+    var q = h('div','q-en');
+    q.innerHTML = '<b>Q.</b> '+esc(t.question);
+    card.appendChild(q);
+
+    var open = h('div','line-card');
+    open.appendChild(h('div','lab','起头句 · 必背'));
+    var openEn = h('div','en');
+    openEn.innerHTML = t.open;
+    open.appendChild(openEn);
+    open.appendChild(h('div','slot-zh', esc(t.openZh)));
+    var openIpa = makeIpaRow(t.openPlain);            // IPA-SENT2
+    if(openIpa) open.appendChild(openIpa);
+    var openRow = h('div','btn-row no-print');
+    var ob = h('button','icon');
+    ob.innerHTML = ICON_SOUND;
+    ob.addEventListener('click', function(){ speak(t.openPlain, ob); });
+    openRow.appendChild(ob);
+    open.appendChild(openRow);
+    var quick = h('div','quick');
+    quick.appendChild(open);
+
+    var keys = h('div');
+    keys.appendChild(h('div','lab','关键词 · 4 个'));
+    var chips = h('div','chips');
+    t.keys.forEach(function(k){
+      var c = h('span','chip');
+      c.innerHTML = '<b>'+esc(k.k)+'</b>　'+esc(k.zh);
+      chips.appendChild(c);
+    });
+    keys.appendChild(chips);
+    quick.appendChild(keys);
+
+    var end = h('div','line-card');
+    end.appendChild(h('div','lab','收尾句 · 必背'));
+    var endEn = h('div','en');
+    endEn.innerHTML = t.end;
+    end.appendChild(endEn);
+    end.appendChild(h('div','slot-zh', esc(t.endZh)));
+    var endIpa = makeIpaRow(t.endPlain);              // IPA-SENT2
+    if(endIpa) end.appendChild(endIpa);
+    var endRow = h('div','btn-row no-print');
+    var eb = h('button','icon');
+    eb.innerHTML = ICON_SOUND;
+    eb.addEventListener('click', function(){ speak(t.endPlain, eb); });
+    endRow.appendChild(eb);
+    end.appendChild(endRow);
+    quick.appendChild(end);
+    card.appendChild(quick);
+
+    var tm = t.timing;
+    var shades = ['#f59e0b','#dd8b08','#c27706','#a66405','#8b5204','#704003','#fde68a'];
+    var tim = h('div','timing');
+    var thd = h('div','t-head');
+    thd.innerHTML = '<div>基础稿 <b>'+tm.total+' 词</b>（A '+tm.a+' / B '+tm.b+'）＋ 备用句 <b>'+tm.bw+' 词</b> = <b>'+tm.totalFull+' 词</b></div>' +
+                    '<div>两人合计：基础 '+tm.baseM+' 分 → 加上备用句 <b>'+tm.m130+' 分</b>@130 · '+tm.m120+' 分@120 · <b>'+tm.m110+' 分</b>@110 · '+tm.m100+' 分@100</div>' +
+                    '<div>讲满 3 分钟需 ≥ 360 词 → 背到<b>第 '+tm.mark+' 句</b>（'+tm.markW+' 词）</div>';
+    tim.appendChild(thd);
+    var bar = h('div','tbar');
+    tm.blocks.forEach(function(b, i){
+      var seg = h('i');
+      seg.style.width = (b[1]/tm.total*100)+'%';
+      seg.style.background = shades[i % shades.length];
+      seg.title = b[0]+'：'+b[1]+' 词（约 '+(Math.round(b[1]/120*10)/10)+' 分）';
+      bar.appendChild(seg);
+    });
+    tim.appendChild(bar);
+    var lg = h('div','tlabels');
+    tm.blocks.forEach(function(b, i){
+      var sp2 = h('span');
+      sp2.innerHTML = '<u style="background:'+shades[i % shades.length]+'"></u>'+b[0]+' '+b[1]+'词·'+(Math.round(b[1]/120*10)/10)+'分';
+      lg.appendChild(sp2);
+    });
+    tim.appendChild(lg);
+    var warn = h('div','warnbox');
+    warn.innerHTML = '只背「起头句 + 三个点 + 例子 + 收尾」= <b>'+tm.core+' 词</b>，只有 <b>'+tm.coreM+' 分</b> —— 再加 2 句备用句 = '+(tm.core + tm.bw)+' 词 ≈ <b>'+tm.corePlusM+' 分</b>@120，这才是 3 分钟保底线；全篇背完 ≈ <b>'+tm.m110+' 分</b>@110。';
+    tim.appendChild(warn);
+    card.appendChild(tim);
+
+    var script = h('div','script');
+    script.appendChild(h('div','lab','对话正文 Dialogue · 20 句（橙色＝六篇一字不差）'));
+    t.lines.forEach(function(l, li){
+      var cls = 'own';
+      if(SHARED_IDX.indexOf(li) >= 0){ cls = 'shared'; }
+      else if(SAMEHEAD_IDX.indexOf(li) >= 0){ cls = 'samehead'; }
+      var row = h('div','ln ' + cls + (li + 1 === t.timing.mark ? ' key3' : ''));
+      row.appendChild(h('div','t', l.spk));
+      var c = h('div');
+      c.innerHTML = l.en;
+      var ipaRow = makeIpaRow(l.plain || '');
+      if(ipaRow) c.appendChild(ipaRow);
+      row.appendChild(c);
+      var tagTxt = cls === 'shared' ? '全篇共用' : (cls === 'samehead' ? '句头相同' : '本篇内容');
+      row.appendChild(h('div','cum', '<span class="tg-'+cls+'">'+tagTxt+'</span><br>+'+l.w+' 词 · 累计 '+l.cum+' · '+(Math.round(l.cum/120*10)/10)+' 分'));
+      script.appendChild(row);
+    });
+    card.appendChild(script);
+
+    /* 收尾句卡片已移到速览区 */
+
+    if(t.backup && t.backup.length){
+      var bwrap = h('div','backup');
+      var bhd = h('div','b-head');
+      bhd.innerHTML = '时间有余就补上 · 时间紧就跳过 <span>（+'+t.timing.bw+' 词 ≈ +'+t.timing.bplus+' 秒）</span>';
+      bwrap.appendChild(bhd);
+      t.backup.forEach(function(b, bi){
+        var bi2 = h('div','b-item');
+        var bh = h('div','b-when');
+        bh.innerHTML = '<span class="b-no">备用 '+(bi+1)+'</span>'+esc(b.when);
+        bi2.appendChild(bh);
+        var ben = h('div','en');
+        ben.innerHTML = b.en;
+        bi2.appendChild(ben);
+        bi2.appendChild(h('div','slot-zh', esc(b.zh)));
+        var bIpa = makeIpaRow(b.plain);              // IPA-SENT2
+        if(bIpa) bi2.appendChild(bIpa);
+        var brow = h('div','btn-row no-print');
+        var bb = h('button','icon');
+        bb.innerHTML = ICON_SOUND;
+        bb.addEventListener('click', function(){ speak(b.plain, bb); });
+        brow.appendChild(bb);
+        bi2.appendChild(brow);
+        bwrap.appendChild(bi2);
+      });
+      card.appendChild(bwrap);
+    }
+
+    var box = h('div','checks');
+    CHECKS.forEach(function(c, i){
+      var id = 't'+t.no+'_'+i;
+      var lb = h('label');
+      var cb = h('input');
+      cb.type = 'checkbox'; cb.id = id;
+      cb.checked = !!good[t.no+'_'+i];
+      cb.addEventListener('change', function(){
+        good[t.no+'_'+i] = cb.checked; saveGood(); updateRing();
+      });
+      lb.appendChild(cb);
+      lb.appendChild(h('span', null, esc(c)));
+      box.appendChild(lb);
+    });
+    card.appendChild(box);
+    var mast = h('div','mastery');
+    mast.textContent = '达标 ' + CHECKS.filter(function(c,i){return good[t.no+'_'+i];}).length + ' / ' + CHECKS.length;
+    card.appendChild(mast);
+
+    grid.appendChild(card);
+  });
+}
+
+/* ---------- quiz ---------- */
+var quizTopic = null, quizLeft = 180, quizTimer = null, quizRun = false;
+function drawTopic(){
+  var pool = TOPICS.filter(function(t){ return !good['topic_'+t.no]; });
+  if(!pool.length) pool = TOPICS;
+  quizTopic = pool[Math.floor(Math.random()*pool.length)];
+  quizRun = true; quizLeft = 180;
+  document.getElementById('quizUnit').textContent = 'UNIT '+quizTopic.unit.replace('Unit ','')+' · '+quizTopic.zh;
+  document.getElementById('quizQ').textContent = quizTopic.question;
+  document.getElementById('quizH').textContent = '先自己讲：起头句 → 关键词 → 例子 → 收尾句。讲完再点「揭示」。';
+  document.getElementById('quizReveal').className = 'reveal';
+  document.getElementById('btnReveal').textContent = '揭示';
+  renderQuizClock();
+}
+function renderQuizClock(){
+  document.getElementById('quizTime').textContent = mmss(quizLeft);
+}
+document.getElementById('btnDraw').addEventListener('click', drawTopic);
+document.getElementById('btnReveal').addEventListener('click', function(){
+  if(!quizTopic){ drawTopic(); return; }
+  var box = document.getElementById('quizReveal');
+  if(box.className.indexOf('show')>=0){
+    box.className = 'reveal'; this.textContent = '揭示'; return;
+  }
+  var t = quizTopic;
+  var html = '<div class="line-card" style="margin-bottom:10px"><div class="lab">起头句</div><div class="en">'+t.open+'</div><div class="slot-zh">'+esc(t.openZh)+'</div></div>';
+  html += '<div class="lab" style="font-size:11.5px;color:#f59e0b;font-weight:600;margin-bottom:4px">关键词</div><div class="chips">';
+  t.keys.forEach(function(k){ html += '<span class="chip"><b>'+esc(k.k)+'</b>　'+esc(k.zh)+'</span>'; });
+  html += '</div><div class="line-card" style="margin-top:10px"><div class="lab">收尾句</div><div class="en">'+t.end+'</div><div class="slot-zh">'+esc(t.endZh)+'</div></div>';
+  box.innerHTML = html;
+  box.className = 'reveal show';
+  this.textContent = '收起';
+});
+document.getElementById('btnGood').addEventListener('click', function(){
+  if(!quizTopic) return;
+  good['topic_'+quizTopic.no] = true; saveGood(); updateRing();
+  drawTopic();
+});
+document.getElementById('btnBad').addEventListener('click', function(){
+  if(!quizTopic) return;
+  good['topic_'+quizTopic.no] = false; saveGood(); updateRing();
+  document.getElementById('quizH').textContent = '这题再练一次：把起头句和收尾句各读 5 遍，再抽一次。';
+});
+function updateRing(){
+  var n = TOPICS.filter(function(t){ return good['topic_'+t.no]; }).length;
+  var circ = 2*Math.PI*27;
+  document.getElementById('ringArc').setAttribute('stroke-dashoffset', String(circ - circ*n/TOPICS.length));
+  document.getElementById('ringNum').textContent = n+'/'+TOPICS.length;
+  var masters = document.querySelectorAll('.mastery');
+  TOPICS.forEach(function(t, i){
+    if(masters[i]){
+      var c = CHECKS.filter(function(x, j){ return good[t.no+'_'+j]; }).length;
+      masters[i].textContent = '达标 ' + c + ' / ' + CHECKS.length;
+    }
+  });
+}
+
+/* ---------- words ---------- */
+function renderWords(){
+  var list = document.getElementById('wList');
+  var q = document.getElementById('wSearch').value.trim().toLowerCase();
+  var onlyStuck = document.getElementById('btnOnlyStuck').classList.contains('on');
+  list.innerHTML = '';
+  var shown = 0;
+  WORDS.forEach(function(w, idx){
+    if(q && w.w.toLowerCase().indexOf(q)<0 && w.zh.indexOf(document.getElementById('wSearch').value.trim())<0) return;
+    if(onlyStuck && !stuck[w.w]) return;
+    shown++;
+    var row = h('div','wrow' + (stuck[w.w] ? ' stuck' : ''));
+    var b = h('button','icon');
+    b.innerHTML = ICON_SOUND;
+    b.title = '朗读并记一次跟读';
+    b.addEventListener('click', function(){
+      speak(w.w, b);
+      counts[w.w] = (counts[w.w]||0) + 1;
+      if(counts[w.w] >= 2){ stuck[w.w] = true; }
+      saveCounts(); saveStuck();
+      renderWords();
+    });
+    row.appendChild(b);
+    var nm = h('div');
+    nm.style.minWidth = '0';
+    nm.innerHTML = '<div class="wd">'+esc(w.w)+'</div><div class="wmeta"><span class="ipa">'+esc(w.ipa)+'</span><span class="zh">'+esc(w.zh)+'</span></div>';
+    row.appendChild(nm);
+    var cnt = h('div','cnt', '跟读 '+((counts[w.w]||0))+' 次');
+    row.appendChild(cnt);
+    var st = h('button','icon');
+    st.innerHTML = ICON_STAR;
+    st.title = stuck[w.w] ? '取消卡壳标记' : '标记为卡壳词';
+    st.style.color = stuck[w.w] ? '#dc2626' : '#a8a29e';
+    st.addEventListener('click', function(){
+      if(stuck[w.w]){ delete stuck[w.w]; } else { stuck[w.w] = true; }
+      saveStuck(); renderWords();
+    });
+    row.appendChild(st);
+    list.appendChild(row);
+  });
+  document.getElementById('wCount').textContent = shown + ' / ' + WORDS.length + ' 词';
+}
+document.getElementById('wSearch').addEventListener('input', renderWords);
+document.getElementById('btnOnlyStuck').addEventListener('click', function(){
+  this.classList.toggle('on');
+  this.style.borderColor = this.classList.contains('on') ? '#fcd34d' : '';
+  this.style.background = this.classList.contains('on') ? '#fef3c7' : '';
+  renderWords();
+});
+
+/* ---------- cheat sheet ---------- */
+function renderCheat(){
+  var box = document.getElementById('cheatBox');
+  var html = '<div class="cols2">';
+  html += '<div><div class="cs-head">20 句骨架</div>';
+  SLOTS.forEach(function(s){
+    html += '<div class="cs-item"><div class="cs-k">'+s.i+' · '+s.spk+'</div><div class="cs-v">'+(s.fixed?'<b>'+s.plain+'</b>':s.plain)+'</div></div>';
+  });
+  html += '</div><div><div class="cs-head">六个起头句 + 关键词</div>';
+  TOPICS.forEach(function(t){
+    html += '<div class="cs-item"><div class="cs-k">'+esc(t.unit)+'</div><div class="cs-v"><b>'+esc(t.openPlain)+'</b><br><span class="faint">'+esc(t.keys.map(function(k){return k.k;}).join(' / '))+'</span></div></div>';
+  });
+  html += '<div class="cs-head" style="margin-top:14px">救场句</div>';
+  DATA.rescue.forEach(function(r){
+    html += '<div class="cs-item"><div class="cs-k">卡住时</div><div class="cs-v">'+esc(r)+'</div></div>';
+  });
+  html += '<div class="cs-head" style="margin-top:14px">备用句（时间有余再补）</div>';
+  TOPICS.forEach(function(t){
+    if(!t.backup || !t.backup.length) return;
+    var frag = t.backup.map(function(b){
+      return esc(b.plain.split(' ').slice(0,9).join(' ')) + '…';
+    }).join('　／　');
+    html += '<div class="cs-item"><div class="cs-k">'+esc(t.unit)+'</div><div class="cs-v">'+frag+'</div></div>';
+  });
+  html += '</div></div>';
+  box.innerHTML = html;
+}
+
+/* ---------- view filter ---------- */
+document.querySelectorAll('.vb').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.vb').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    document.body.setAttribute('data-view', b.getAttribute('data-view'));
+  });
+});
+
+/* IPA-SENT: 音标显示开关 */
+(function(){
+  var btn = document.getElementById('btnIpa');
+  if(!btn) return;
+  var on = LS.get('ipa', 1);
+  function apply(){
+    document.body.setAttribute('data-ipa', on ? 'on' : 'off');
+    btn.classList.toggle('on', !!on);
+    btn.textContent = on ? '整句音标' : '音标已关';
+  }
+  btn.addEventListener('click', function(){ on = !on; LS.set('ipa', on?1:0); apply(); });
+  apply();
+})();
+
+/* ---------- nav scrollspy ---------- */
+var secs = ['plan','skeleton','topics','quiz','words','cheat'];
+window.addEventListener('scroll', function(){
+  var cur = secs[0];
+  secs.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.getBoundingClientRect().top < 160) cur = id;
+  });
+  var links = document.querySelectorAll('#nav a');
+  links.forEach(function(a){
+    a.classList.toggle('on', a.getAttribute('href') === '#'+cur);
+  });
+});
+
+/* ---------- init ---------- */
+renderRounds();
+renderSkeleton();
+renderTopics();
+renderWords();
+renderCheat();
+updateRing();
+updateTimer();
+setInterval(tick, 500);
+setInterval(function(){ if(quizRun && quizLeft>0){ quizLeft--; renderQuizClock(); if(quizLeft===0){ quizRun=false; beep(3); } } }, 1000);
+
+</script>
+</body>
+</html>
