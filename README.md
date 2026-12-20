@@ -6,7 +6,15 @@
 
 ## 一、先看这个：3 小时背诵冲刺网页
 
-`deliverables/口语期末 · 3 小时背诵冲刺.html`
+### 🔗 在线直接用（推荐，手机也能开）
+
+**https://dingziyun555.github.io/mass-media-english-oral-test/**
+
+打开就能用，不用下载、不用装东西、断网也能用。收藏一下，碎片时间随时打开背。
+
+### 本地文件
+
+`deliverables/口语期末 · 3 小时背诵冲刺.html`（单文件，双击打开）
 
 **这是整个包里最该用的东西。** 双击用浏览器打开即可（推荐 Chrome / Edge / Safari）。
 
@@ -49,6 +57,8 @@
 ## 二、文件清单
 
 ### `deliverables/` — 成品
+
+> 仓库根目录另有 `docs/index.html`，是上面那个网页的副本，用于 GitHub Pages 在线发布。
 
 **口语期末**
 - `口语期末 · 3 小时背诵冲刺.html` — 上面那个网页（核心）
