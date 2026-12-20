@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import io
-p = "/Users/mac/minimax/English/work/build_q3w.py"
+import os
+p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_q3w.py")
 t = io.open(p, encoding="utf-8").read()
 reps = [
  ("pf.space_after = Pt(1)\n    pf.line_spacing = 1.35", "pf.space_after = Pt(0)\n    pf.line_spacing = 1.25"),

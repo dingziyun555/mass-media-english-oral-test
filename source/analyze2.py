@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import os
 import sys, os, io, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import data_int as I
@@ -29,5 +30,5 @@ for d in I.DIALOGUES:
           % (out[str(d["no"])]["i360"], out[str(d["no"])]["i390"], total, total/120.0, total/100.0))
 print()
 print("阈值：3分钟@130词/分=390词；@120=360词；4分钟@120=480词；5分钟@110=550词")
-io.open("/Users/mac/minimax/English/work/timing.json", "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False))
+io.open(os.path.join(WORK_DIR, "timing.json"), "w", encoding="utf-8").write(json.dumps(out, ensure_ascii=False))
 print("saved")

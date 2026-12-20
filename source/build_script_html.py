@@ -3,9 +3,13 @@ import sys, os, re, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_flow_html as BH
 import data_essay as E
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-WORK = "/Users/mac/minimax/English/work"
-OUT = "/Users/mac/minimax/English"
+WORK = WORK_DIR
+OUT = OUT_DIR
 CSS = BH.CSS + """
 p.t { margin:0 0 6px 0; text-indent:2.2em; text-indent:-2.2em; }
 p.t span.tm { color:#1F63A8; font-weight:bold; font-size:9pt; }

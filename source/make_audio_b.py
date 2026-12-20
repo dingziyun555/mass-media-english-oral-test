@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 import json, io, os, re, subprocess
-WORK = "/Users/mac/minimax/English/work"
-OUT = "/Users/mac/minimax/English"
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
+WORK = WORK_DIR
+OUT = OUT_DIR
 
 t = io.open(os.path.join(WORK, "voice_v2b.txt"), encoding="utf-8").read()
 t = t.replace(" - ", ", ").replace(chr(8212), ",").replace(chr(8220), '"').replace(chr(8221), '"')

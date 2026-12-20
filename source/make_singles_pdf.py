@@ -7,9 +7,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_flow as BF
 import data_flow as F
 import build_single as BS
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-OUT = '/Users/mac/minimax/English'
+OUT = OUT_DIR
 
 def stamp(src, dst, footer):
     r = PdfReader(src)

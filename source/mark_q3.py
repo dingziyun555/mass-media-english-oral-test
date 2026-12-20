@@ -1,6 +1,10 @@
 # -*- coding: utf-8 -*-
 import sys, os, io, json, re
-WORK = "/Users/mac/minimax/English/work"
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
+WORK = WORK_DIR
 P = os.path.join(WORK, "q3.json")
 D = json.load(io.open(P, encoding="utf-8"))
 V = D["vocab"]

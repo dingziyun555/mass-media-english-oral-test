@@ -9,8 +9,12 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 import build_common as B
 import data_essay as E
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-OUT = "/Users/mac/minimax/English"
+OUT = OUT_DIR
 WORD = "medium"
 
 def hr(doc, color='143A5E', size=8):

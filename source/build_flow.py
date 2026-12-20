@@ -9,8 +9,12 @@ from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 import build_common as B
 import data_flow as F
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-OUT = "/Users/mac/minimax/English"
+OUT = OUT_DIR
 SPK_COLOR = {"A": RGBColor(0x1F, 0x63, 0xA8), "B": RGBColor(0xA8, 0x3A, 0x2A)}
 OPEN, CLOSE = chr(0x27e6), chr(0x27e7)
 

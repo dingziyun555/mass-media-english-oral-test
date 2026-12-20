@@ -6,10 +6,14 @@ import data_flow as F
 import backup_lines as BK
 import build_common as B
 import json as _json
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 _IPA = _json.load(io.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "ipa_data.json"), encoding="utf-8"))
 
-WORK = "/Users/mac/minimax/English/work"
-OUT = "/Users/mac/minimax/English"
+WORK = WORK_DIR
+OUT = OUT_DIR
 NL = chr(10)
 
 WORDMAP = {}

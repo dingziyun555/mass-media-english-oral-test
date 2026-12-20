@@ -5,8 +5,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_common as B
 import data_int as I
 import build_flow_html as BH
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-OUT = "/Users/mac/minimax/English"
+OUT = OUT_DIR
 CSS = BH.CSS + """
 table.four { width:100%; border-collapse:collapse; margin:4px 0 8px 0; }
 table.four th { background:#143A5E; color:#fff; font-size:9.5pt; border:1px solid #9FB3C8; padding:3px 5px; text-align:left; }

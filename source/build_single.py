@@ -8,8 +8,12 @@ import build_common as B
 import data_flow as F
 import build_flow as BF
 import build_flow_html as BH
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-OUT = "/Users/mac/minimax/English"
+OUT = OUT_DIR
 NAVY = RGBColor(0x14, 0x3A, 0x5E)
 
 TITLES = {

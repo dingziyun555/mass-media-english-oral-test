@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
 import json, io, os, re, subprocess, sys
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-WORK = "/Users/mac/minimax/English/work"
-OUT = "/Users/mac/minimax/English"
+WORK = WORK_DIR
+OUT = OUT_DIR
 
 def clean(path):
     t = io.open(path, encoding="utf-8").read()

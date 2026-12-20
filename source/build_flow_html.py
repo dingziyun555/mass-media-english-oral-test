@@ -3,8 +3,12 @@ import sys, os, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_common as B
 import data_flow as F
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-OUT = "/Users/mac/minimax/English"
+OUT = OUT_DIR
 CSS = """
 @page { size: A4; margin: 16mm 15mm 15mm 15mm; }
 body { font-family: "Times New Roman", "Songti SC", "SimSun", serif; font-size: 11pt; line-height: 1.45; color:#1a1a1a; }

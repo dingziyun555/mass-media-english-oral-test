@@ -8,9 +8,13 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 import build_common as B
 import build_flow_html as BH
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-WORK = "/Users/mac/minimax/English/work"
-OUT = "/Users/mac/minimax/English"
+WORK = WORK_DIR
+OUT = OUT_DIR
 NAVY = RGBColor(0x14, 0x3A, 0x5E)
 CSS = BH.CSS + """
 p.t { margin:0 0 6px 0; text-indent:2.2em; text-indent:-2.2em; }

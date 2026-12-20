@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import io, os
-W = "/Users/mac/minimax/English/work/"
+import os
+W = os.path.join(os.path.dirname(os.path.abspath(__file__)), "")
 
 def apply(fn, pairs):
     p = os.path.join(W, fn)

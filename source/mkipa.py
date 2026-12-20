@@ -8,7 +8,7 @@ from weak_forms import WEAK
 
 WORK = os.path.dirname(os.path.abspath(__file__))
 ESPW = os.path.join(WORK, 'espw')
-LIB = '/Users/mac/Library/Python/3.9/lib/python/site-packages/espeakng_loader'
+LIB = ESPEAK_LIB
 VOICE = 'en-GB-x-rp'
 WORD_RE = re.compile(r"[A-Za-z][A-Za-z'\u2019-]*")
 

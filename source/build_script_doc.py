@@ -5,9 +5,13 @@ from docx import Document
 from docx.shared import Pt, Cm, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 import build_common as B
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-WORK = "/Users/mac/minimax/English/work"
-OUT = "/Users/mac/minimax/English"
+WORK = WORK_DIR
+OUT = OUT_DIR
 NAVY = RGBColor(0x14, 0x3A, 0x5E)
 
 def load(path):

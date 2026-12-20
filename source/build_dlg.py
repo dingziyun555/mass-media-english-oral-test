@@ -8,8 +8,12 @@ from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 import build_common as B
+import os as _os
+_SCRIPT_DIR = _os.path.dirname(_os.path.abspath(__file__))
+WORK_DIR = _SCRIPT_DIR
+OUT_DIR = _os.path.dirname(_SCRIPT_DIR)
 
-OUT = "/Users/mac/minimax/English"
+OUT = OUT_DIR
 SPK_COLOR = {"A": RGBColor(0x1F, 0x63, 0xA8), "B": RGBColor(0xA8, 0x3A, 0x2A)}
 
 def hr(doc, color='143A5E', size=8, after=6):

@@ -6,7 +6,7 @@ import data_int as I
 import backup_lines as BK
 
 ESP = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'espw')
-ESPW = '/Users/mac/Library/Python/3.9/lib/python/site-packages/espeakng_loader'
+ESPW = os.environ.get('ESPEAK_LIB', '')
 VOICE = 'en-GB-x-rp'
 
 # 收集所有句子
